@@ -1017,53 +1017,111 @@ a {color:inherit;text-decoration:none}
   }
 
   // CHAT: xabar yuborish
-  $("#messageForm").addEventListener("submit", async event => {
-    event.preventDefault();
+  
+// CHAT: suhbat tarixini olish
+async function loadMessages() {
+  if (!selectedPartner || messagesLoading || !currentUser) return;
 
-    if (!selectedPartner) {
-      toast("Avval suhbatdoshni tanlang.");
-      return;
+  messagesLoading = true;
+  const list = $("#chatMessages");
+
+  try {
+    const { data, error } = await client
+      .from("messages")
+      .select("id,sender_id,receiver_id,content,is_read,created_at")
+      .or(
+        `and(sender_id.eq.${currentUser.id},receiver_id.eq.${selectedPartner.id}),and(sender_id.eq.${selectedPartner.id},receiver_id.eq.${currentUser.id})`
+      )
+      .order("created_at", { ascending: true })
+      .limit(100);
+
+    if (error) throw error;
+
+    const messages = data || [];
+
+    const wasNearBottom =
+      list.scrollHeight - list.scrollTop - list.clientHeight < 100;
+
+    list.replaceChildren();
+
+    if (messages.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent =
+        "Hali xabarlar yo‘q. Birinchi xabaringizni yuboring.";
+      list.append(empty);
+    } else {
+      messages.forEach(message => {
+        const mine = message.sender_id === currentUser.id;
+
+        const bubble = document.createElement("div");
+        bubble.className = mine
+          ? "chat-bubble mine"
+          : "chat-bubble";
+
+        const text = document.createElement("p");
+        text.textContent = message.content || "";
+
+        const time = document.createElement("small");
+
+        const dateText = message.created_at
+          ? new Date(message.created_at).toLocaleString("uz-UZ")
+          : "";
+
+        time.textContent =
+          dateText +
+          (mine
+            ? (message.is_read ? " · O‘qildi" : " · Yuborildi")
+            : "");
+
+        bubble.append(text, time);
+        list.append(bubble);
+      });
     }
 
-    const input = $("#messageInput");
-    const button = $("#sendMessageButton");
-    const message = input.value.trim();
+    if (wasNearBottom || messages.length === 0) {
+      list.scrollTop = list.scrollHeight;
+    }
 
-    if (!message) return;
+    // Kiruvchi o‘qilmagan xabarlarni aniqlash
+    const unreadIds = messages
+      .filter(message =>
+        message.receiver_id === currentUser.id &&
+        message.sender_id === selectedPartner.id &&
+        !message.is_read
+      )
+      .map(message => message.id);
 
-    button.disabled = true;
-
-    try {
-      const { error } = await client
+    // O‘qilgan holatini bazada yangilash
+    if (unreadIds.length > 0) {
+      const { error: readError } = await client
         .from("messages")
-        .insert({
-          sender_id: currentUser.id,
-          receiver_id: selectedPartner.id,
-          content: message
-        });
+        .update({ is_read: true })
+        .in("id", unreadIds);
 
-      if (error) throw error;
-
-      input.value = "";
-      lastMessageId = null;
-      await loadMessages();
-
-    } catch (error) {
-      console.error("Send message:", error);
-      toast("Xabar yuborilmadi: " + error.message);
-    } finally {
-      button.disabled = false;
-      input.focus();
+      if (readError) {
+        console.error(
+          "Xabarni o‘qilgan deb belgilash:",
+          readError
+        );
+      }
     }
-  });
 
-  async function refreshDashboard() {
-    await Promise.allSettled([
-      loadProjects(),
-      loadPartners(),
-      loadNotifications()
-    ]);
+    lastMessageId = messages.length
+      ? messages[messages.length - 1].id
+      : null;
+
+  } catch (error) {
+    console.error("Messages:", error);
+
+    list.textContent =
+      "Xabarlarni yuklashda xatolik: " + error.message;
+
+  } finally {
+    messagesLoading = false;
   }
+}
+
 
   // Profilni tahrirlash
   $("#profileButton").addEventListener("click", () => showModal("#profileModal"));
