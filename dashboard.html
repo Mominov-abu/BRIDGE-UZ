@@ -2,1047 +2,1225 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1736">
-  <meta name="description" content="BRIDGE UZ shaxsiy boshqaruv paneli">
-  <title>BRIDGE UZ — Dashboard</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg:#f4f6fb;
-      --surface:#fff;
-      --surface2:#eef2f8;
-      --text:#17243a;
-      --muted:#718096;
-      --line:#e3e9f2;
-      --blue:#246bdb;
-      --danger:#dc6262;
-      --shadow:0 12px 35px #17243a0b;
-    }
-
-    body.dark {
-      --bg:#0b1220;
-      --surface:#121e30;
-      --surface2:#1a2a41;
-      --text:#edf3ff;
-      --muted:#a1b0c5;
-      --line:#263750;
-      --blue:#70a8ff;
-      --shadow:0 12px 35px #00000025;
-    }
-
-    * { box-sizing:border-box; }
-
-    body {
-      margin:0;
-      background:var(--bg);
-      color:var(--text);
-      font-family:"DM Sans",sans-serif;
-      transition:background .2s,color .2s;
-    }
-
-    button,input,textarea,select { font:inherit; }
-    button { cursor:pointer; }
-    a { color:inherit;text-decoration:none; }
-
-    .layout {
-      min-height:100vh;
-      display:grid;
-      grid-template-columns:255px 1fr;
-    }
-
-    .sidebar {
-      background:var(--surface);
-      border-right:1px solid var(--line);
-      padding:25px 18px;
-      display:flex;
-      flex-direction:column;
-    }
-
-    .brand {
-      display:flex;
-      align-items:center;
-      gap:10px;
-      font-family:Manrope,sans-serif;
-      font-weight:800;
-      font-size:21px;
-      margin:5px 8px 38px;
-    }
-
-    .brand span:last-child { color:var(--blue); }
-
-    .brand-icon {
-      width:35px;height:35px;
-      display:grid;place-items:center;
-      border-radius:11px;
-      background:var(--blue);
-      color:white;
-    }
-
-    .nav-label {
-      margin:0 10px 12px;
-      color:var(--muted);
-      font-size:10px;
-      font-weight:700;
-      letter-spacing:1.3px;
-    }
-
-    .nav { display:grid;gap:7px; }
-
-    .nav a {
-      padding:13px 12px;
-      border-radius:10px;
-      color:var(--muted);
-      font-size:13px;
-      font-weight:600;
-      display:flex;
-      gap:12px;
-      align-items:center;
-    }
-
-    .nav a.active,.nav a:hover {
-      color:var(--blue);
-      background:var(--surface2);
-    }
-
-    .sidebar-bottom {
-      margin-top:auto;
-      padding-top:25px;
-    }
-
-    .profile-mini {
-      border-top:1px solid var(--line);
-      padding:20px 5px 0;
-      display:flex;
-      align-items:center;
-      gap:10px;
-      min-width:0;
-    }
-
-    .avatar {
-      width:40px;height:40px;
-      border-radius:50%;
-      display:grid;place-items:center;
-      background:linear-gradient(135deg,#246bdb,#70a8ff);
-      color:white;font-weight:800;flex-shrink:0;
-    }
-
-    .profile-mini div:last-child { min-width:0; }
-
-    .profile-mini strong,.profile-mini small {
-      display:block;overflow:hidden;
-      text-overflow:ellipsis;white-space:nowrap;
-    }
-
-    .profile-mini strong { font-size:12px; }
-    .profile-mini small { color:var(--muted);font-size:10px;margin-top:4px; }
-
-    .logout-btn {
-      width:100%;margin-top:15px;
-      color:var(--danger);background:#dc626214;
-      border:0;border-radius:9px;
-      padding:11px 15px;text-align:left;
-      font-size:12px;font-weight:700;
-    }
-
-    .main {
-      min-width:0;
-      padding:28px clamp(18px,4vw,48px);
-    }
-
-    .topbar {
-      display:flex;align-items:center;
-      justify-content:space-between;gap:15px;
-      margin-bottom:30px;
-    }
-
-    .topbar h1 {
-      font-family:Manrope,sans-serif;
-      font-size:clamp(22px,3vw,30px);
-      margin:0;letter-spacing:-1px;
-    }
-
-    .topbar p { color:var(--muted);margin:7px 0 0;font-size:12px; }
-
-    .top-actions { display:flex;gap:9px;align-items:center; }
-
-    .icon-btn {
-      width:40px;height:40px;
-      border:1px solid var(--line);
-      border-radius:11px;
-      color:var(--text);
-      background:var(--surface);
-      display:grid;place-items:center;
-    }
-
-    .welcome {
-      padding:27px;border-radius:19px;
-      background:linear-gradient(115deg,#102e62,#246bdb);
-      color:white;margin-bottom:25px;
-    }
-
-    .welcome h2 {
-      font-family:Manrope,sans-serif;
-      font-size:24px;margin:0 0 9px;
-    }
-
-    .welcome p { color:#dbe8ff;font-size:13px;margin:0;line-height:1.7; }
-
-    .welcome-tag {
-      display:inline-block;margin-top:17px;
-      padding:7px 11px;border-radius:20px;
-      background:#ffffff20;font-size:10px;
-    }
-
-    .section { margin-top:30px;scroll-margin-top:20px; }
-
-    .section-title {
-      font-family:Manrope,sans-serif;
-      font-size:17px;margin:0 0 15px;
-    }
-
-    .stats {
-      display:grid;
-      grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:15px;
-    }
-
-    .stat-card,.content-card {
-      background:var(--surface);
-      border:1px solid var(--line);
-      border-radius:15px;
-      padding:20px;
-      box-shadow:var(--shadow);
-      min-width:0;
-    }
-
-    .stat-card span { color:var(--muted);font-size:11px; }
-    .stat-card strong {
-      display:block;font-family:Manrope,sans-serif;
-      font-size:25px;margin-top:12px;
-    }
-
-    .content-card h3 { margin:0 0 12px;font-size:14px; }
-    .content-card p { color:var(--muted);font-size:12px;line-height:1.7; }
-
-    .content-grid {
-      display:grid;
-      grid-template-columns:1.3fr 1fr;
-      gap:15px;
-    }
-
-    .profile-details { display:grid;gap:13px; }
-
-    .detail {
-      display:flex;justify-content:space-between;
-      gap:12px;font-size:12px;
-      border-bottom:1px solid var(--line);
-      padding-bottom:10px;
-    }
-
-    .detail span { color:var(--muted); }
-    .detail strong { text-align:right;overflow-wrap:anywhere; }
-
-    .status { color:#15966f; }
-
-    .primary-btn,.secondary-btn {
-      border:0;border-radius:9px;
-      padding:11px 15px;
-      font-size:12px;font-weight:700;
-    }
-
-    .primary-btn { background:var(--blue);color:white; }
-    .secondary-btn { background:var(--surface2);color:var(--text); }
-
-    .primary-btn:disabled,.secondary-btn:disabled {
-      opacity:.6;cursor:not-allowed;
-    }
-
-    .item-list { display:grid;gap:12px; }
-
-    .data-item {
-      border:1px solid var(--line);
-      background:var(--surface);
-      border-radius:12px;
-      padding:15px;
-    }
-
-    .data-item h4 { margin:0 0 7px;font-size:13px; }
-    .data-item p { margin:0;color:var(--muted);font-size:12px;line-height:1.6; }
-    .data-item small { color:var(--muted);font-size:10px;display:block;margin-top:9px; }
-
-    .empty {
-      border:1px dashed var(--line);
-      border-radius:12px;
-      padding:22px;text-align:center;
-      color:var(--muted);font-size:12px;
-    }
-
-    .notice { color:var(--muted);font-size:11px;line-height:1.6; }
-
-    #loading {
-      padding:70px 15px;text-align:center;color:var(--muted);
-    }
-
-    #dashboardContent { display:none; }
-
-    #toast {
-      position:fixed;bottom:20px;right:20px;
-      z-index:20;max-width:min(380px,calc(100% - 40px));
-      padding:13px 17px;border-radius:10px;
-      background:#17243a;color:white;
-      font-size:12px;box-shadow:var(--shadow);
-      display:none;
-    }
-
-    .modal {
-      position:fixed;inset:0;z-index:30;
-      background:#071326a8;
-      display:none;place-items:center;
-      padding:18px;
-    }
-
-    .modal.open { display:grid; }
-
-    .modal-card {
-      width:min(500px,100%);
-      max-height:90vh;overflow:auto;
-      background:var(--surface);
-      border:1px solid var(--line);
-      border-radius:18px;padding:23px;
-    }
-
-    .modal-card h2 { font-size:19px;margin:0 0 18px; }
-
-    .modal-field { display:block;margin:13px 0; }
-    .modal-field span {
-      display:block;font-size:11px;
-      font-weight:700;margin-bottom:7px;
-    }
-
-    .modal-field input,.modal-field textarea,.modal-field select {
-      width:100%;padding:12px;
-      border:1px solid var(--line);
-      border-radius:9px;background:var(--bg);
-      color:var(--text);outline:none;
-    }
-
-    .modal-field textarea { min-height:90px;resize:vertical; }
-
-    .modal-actions {
-      display:flex;justify-content:flex-end;
-      gap:9px;margin-top:18px;
-    }
-
-    @media(max-width:850px) {
-      .layout { grid-template-columns:1fr; }
-      .sidebar {
-        border-right:0;border-bottom:1px solid var(--line);
-        padding:13px 16px;
-      }
-      .brand { margin:0 0 12px; }
-      .nav { display:flex;overflow-x:auto; }
-      .nav a { white-space:nowrap;padding:10px; }
-      .nav-label,.sidebar-bottom { display:none; }
-      .main { padding-top:22px; }
-    }
-
-    @media(max-width:600px) {
-      .stats,.content-grid { grid-template-columns:1fr; }
-      .welcome { padding:21px; }
-      .topbar { align-items:flex-start; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1736">
+<meta name="description" content="BRIDGE UZ xalqaro hamkorlik platformasi shaxsiy kabineti">
+<title>BRIDGE UZ — Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#f4f6fb;
+  --surface:#fff;
+  --surface2:#eef2f8;
+  --text:#17243a;
+  --muted:#718096;
+  --line:#e3e9f2;
+  --blue:#246bdb;
+  --danger:#dc6262;
+  --success:#15966f;
+  --shadow:0 12px 35px #17243a0b;
+}
+body.dark {
+  --bg:#0b1220;
+  --surface:#121e30;
+  --surface2:#1a2a41;
+  --text:#edf3ff;
+  --muted:#a1b0c5;
+  --line:#263750;
+  --blue:#70a8ff;
+  --shadow:0 12px 35px #00000025;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"DM Sans",sans-serif;
+  transition:background .2s,color .2s;
+}
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+button:disabled {opacity:.55;cursor:not-allowed}
+a {color:inherit;text-decoration:none}
+.layout {
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:255px 1fr;
+}
+.sidebar {
+  background:var(--surface);
+  border-right:1px solid var(--line);
+  padding:25px 18px;
+  display:flex;flex-direction:column;
+}
+.brand {
+  display:flex;align-items:center;gap:10px;
+  font-family:Manrope,sans-serif;
+  font-weight:800;font-size:21px;
+  margin:5px 8px 38px;
+}
+.brand span:last-child {color:var(--blue)}
+.brand-icon {
+  width:35px;height:35px;display:grid;place-items:center;
+  border-radius:11px;background:var(--blue);color:white;
+}
+.nav-label {
+  margin:0 10px 12px;color:var(--muted);
+  font-size:10px;font-weight:700;letter-spacing:1.3px;
+}
+.nav {display:grid;gap:7px}
+.nav a {
+  padding:13px 12px;border-radius:10px;
+  color:var(--muted);font-size:13px;font-weight:600;
+  display:flex;gap:12px;align-items:center;
+}
+.nav a.active,.nav a:hover {
+  color:var(--blue);background:var(--surface2);
+}
+.sidebar-bottom {margin-top:auto;padding-top:25px}
+.profile-mini {
+  border-top:1px solid var(--line);
+  padding:20px 5px 0;
+  display:flex;align-items:center;gap:10px;min-width:0;
+}
+.avatar {
+  width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#246bdb,#70a8ff);
+  color:white;font-weight:800;flex-shrink:0;
+}
+.profile-mini div:last-child {min-width:0}
+.profile-mini strong,.profile-mini small {
+  display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.profile-mini strong {font-size:12px}
+.profile-mini small {color:var(--muted);font-size:10px;margin-top:4px}
+.logout-btn {
+  width:100%;margin-top:15px;color:var(--danger);
+  background:#dc626214;border:0;border-radius:9px;
+  padding:11px 15px;text-align:left;font-size:12px;font-weight:700;
+}
+.main {min-width:0;padding:28px clamp(18px,4vw,48px)}
+.topbar {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;margin-bottom:30px;
+}
+.topbar h1 {
+  font-family:Manrope,sans-serif;
+  font-size:clamp(22px,3vw,30px);margin:0;letter-spacing:-1px;
+}
+.topbar p {color:var(--muted);margin:7px 0 0;font-size:12px}
+.top-actions {display:flex;gap:9px;align-items:center}
+.icon-btn {
+  width:40px;height:40px;border:1px solid var(--line);
+  border-radius:11px;color:var(--text);background:var(--surface);
+  display:grid;place-items:center;
+}
+.welcome {
+  padding:27px;border-radius:19px;
+  background:linear-gradient(115deg,#102e62,#246bdb);
+  color:white;margin-bottom:25px;
+}
+.welcome h2 {font-family:Manrope,sans-serif;font-size:24px;margin:0 0 9px}
+.welcome p {color:#dbe8ff;font-size:13px;margin:0;line-height:1.7}
+.welcome-tag {
+  display:inline-block;margin-top:17px;padding:7px 11px;
+  border-radius:20px;background:#ffffff20;font-size:10px;
+}
+.section {margin-top:30px;scroll-margin-top:20px}
+.section-title {font-family:Manrope,sans-serif;font-size:17px;margin:0 0 15px}
+.stats {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;
+}
+.stat-card,.content-card {
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:15px;padding:20px;box-shadow:var(--shadow);min-width:0;
+}
+.stat-card span {color:var(--muted);font-size:11px}
+.stat-card strong {display:block;font-family:Manrope,sans-serif;font-size:25px;margin-top:12px}
+.content-card h3 {margin:0 0 12px;font-size:14px}
+.content-card p {color:var(--muted);font-size:12px;line-height:1.7}
+.content-grid {
+  display:grid;grid-template-columns:1.3fr 1fr;gap:15px;
+}
+.profile-details {display:grid;gap:13px}
+.detail {
+  display:flex;justify-content:space-between;gap:12px;
+  font-size:12px;border-bottom:1px solid var(--line);padding-bottom:10px;
+}
+.detail span {color:var(--muted)}
+.detail strong {text-align:right;overflow-wrap:anywhere}
+.status {color:var(--success)}
+.primary-btn,.secondary-btn {
+  border:0;border-radius:9px;padding:11px 15px;
+  font-size:12px;font-weight:700;
+}
+.primary-btn {background:var(--blue);color:white}
+.secondary-btn {background:var(--surface2);color:var(--text)}
+.item-list {display:grid;gap:12px}
+.data-item {
+  border:1px solid var(--line);background:var(--surface);
+  border-radius:12px;padding:15px;
+}
+.data-item h4 {margin:0 0 7px;font-size:13px}
+.data-item p {margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.data-item small {color:var(--muted);font-size:10px;display:block;margin-top:9px}
+.empty {
+  border:1px dashed var(--line);border-radius:12px;
+  padding:22px;text-align:center;color:var(--muted);font-size:12px;
+}
+.notice {color:var(--muted);font-size:11px;line-height:1.6}
+#loading {padding:70px 15px;text-align:center;color:var(--muted)}
+#dashboardContent {display:none}
+#toast {
+  position:fixed;bottom:20px;right:20px;z-index:50;
+  max-width:min(380px,calc(100% - 40px));
+  padding:13px 17px;border-radius:10px;
+  background:#17243a;color:white;font-size:12px;
+  box-shadow:var(--shadow);display:none;
+}
+.modal {
+  position:fixed;inset:0;z-index:30;background:#071326a8;
+  display:none;place-items:center;padding:18px;
+}
+.modal.open {display:grid}
+.modal-card {
+  width:min(500px,100%);max-height:90vh;overflow:auto;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:23px;
+}
+.modal-card h2 {font-size:19px;margin:0 0 18px}
+.modal-field {display:block;margin:13px 0}
+.modal-field span {display:block;font-size:11px;font-weight:700;margin-bottom:7px}
+.modal-field input,.modal-field textarea,.modal-field select {
+  width:100%;padding:12px;border:1px solid var(--line);
+  border-radius:9px;background:var(--bg);color:var(--text);outline:none;
+}
+.modal-field textarea {min-height:90px;resize:vertical}
+.modal-actions {display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+
+/* CHAT */
+.chat-layout {
+  display:grid;grid-template-columns:260px minmax(0,1fr);
+  gap:15px;min-height:480px;
+}
+.chat-users,.chat-window {
+  min-width:0;background:var(--surface);
+  border:1px solid var(--line);border-radius:15px;overflow:hidden;
+}
+.chat-users {padding:15px}
+.chat-users h3 {margin:0 0 12px;font-size:14px}
+.chat-users input,.chat-form input {
+  width:100%;min-width:0;padding:11px;
+  border:1px solid var(--line);border-radius:9px;
+  background:var(--bg);color:var(--text);outline:none;
+}
+.chat-users-list {display:grid;gap:7px;margin-top:12px;max-height:370px;overflow-y:auto}
+.chat-user {
+  width:100%;border:1px solid transparent;border-radius:9px;
+  padding:11px;background:var(--surface2);color:var(--text);text-align:left;
+}
+.chat-user.active {border-color:var(--blue)}
+.chat-user strong,.chat-user small {display:block;overflow-wrap:anywhere}
+.chat-user strong {font-size:12px}
+.chat-user small {color:var(--muted);font-size:10px;margin-top:5px}
+.chat-window {display:flex;flex-direction:column;min-height:480px}
+.chat-header {
+  padding:15px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.chat-header strong,.chat-header small {display:block}
+.chat-header strong {font-size:13px}
+.chat-header small {color:var(--muted);font-size:10px;margin-top:5px}
+.chat-messages {
+  flex:1;min-height:300px;max-height:430px;overflow-y:auto;
+  padding:15px;display:flex;flex-direction:column;gap:10px;
+}
+.chat-bubble {
+  max-width:80%;padding:10px 13px;border-radius:12px;
+  background:var(--surface2);align-self:flex-start;overflow-wrap:anywhere;
+}
+.chat-bubble.mine {background:var(--blue);color:white;align-self:flex-end}
+.chat-bubble p {margin:0;font-size:12px;line-height:1.6;color:inherit;white-space:pre-wrap}
+.chat-bubble small {display:block;margin-top:6px;font-size:9px;opacity:.75;text-align:right}
+.chat-form {
+  display:flex;gap:9px;padding:12px;border-top:1px solid var(--line);
+}
+.chat-form .primary-btn {flex-shrink:0}
+.unread-dot {
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--blue);margin-left:5px;
+}
+@media(max-width:850px) {
+  .layout {grid-template-columns:1fr}
+  .sidebar {border-right:0;border-bottom:1px solid var(--line);padding:13px 16px}
+  .brand {margin:0 0 12px}
+  .nav {display:flex;overflow-x:auto}
+  .nav a {white-space:nowrap;padding:10px}
+  .nav-label,.sidebar-bottom {display:none}
+  .main {padding-top:22px}
+  .chat-layout {grid-template-columns:1fr}
+  .chat-users-list {max-height:180px}
+}
+@media(max-width:600px) {
+  .stats,.content-grid {grid-template-columns:1fr}
+  .welcome {padding:21px}
+  .topbar {align-items:flex-start}
+}
+@media(max-width:480px) {
+  .chat-form {flex-direction:column}
+  .chat-form .primary-btn {width:100%}
+}
+</style>
 </head>
 
 <body>
-  <div class="layout">
-    <aside class="sidebar">
-      <a href="index.html" class="brand">
-        <span class="brand-icon">B</span>
-        BRIDGE <span>UZ</span>
-      </a>
+<div class="layout">
+  <aside class="sidebar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">B</span>
+      BRIDGE <span>UZ</span>
+    </a>
 
-      <p class="nav-label">ASOSIY MENYU</p>
+    <p class="nav-label">ASOSIY MENYU</p>
 
-      <nav class="nav">
-        <a href="#overview" class="active">▦ Umumiy ko‘rinish</a>
-        <a href="#profile">♙ Mening profilim</a>
-        <a href="#projects">▤ Loyihalarim</a>
-        <a href="#partners">◎ Hamkorlar</a>
-        <a href="#messages">✉ Xabarlar</a>
-        <a href="#notifications">♧ Bildirishnomalar</a>
-      </nav>
+    <nav class="nav">
+      <a href="#overview" class="active">▦ Umumiy ko‘rinish</a>
+      <a href="#profile">♙ Mening profilim</a>
+      <a href="#projects">▤ Loyihalarim</a>
+      <a href="#partners">◎ Hamkorlar</a>
+      <a href="#messages">✉ Xabarlar</a>
+      <a href="#notifications">♧ Bildirishnomalar</a>
+    </nav>
 
-      <div class="sidebar-bottom">
-        <div class="profile-mini">
-          <div class="avatar" id="miniAvatar">B</div>
-          <div>
-            <strong id="miniName">Foydalanuvchi</strong>
-            <small>BRIDGE UZ member</small>
-          </div>
+    <div class="sidebar-bottom">
+      <div class="profile-mini">
+        <div class="avatar" id="miniAvatar">B</div>
+        <div>
+          <strong id="miniName">Foydalanuvchi</strong>
+          <small>BRIDGE UZ member</small>
         </div>
-        <button class="logout-btn" id="logoutButton">↪ Tizimdan chiqish</button>
       </div>
-    </aside>
+      <button class="logout-btn" id="logoutButton">↪ Tizimdan chiqish</button>
+    </div>
+  </aside>
 
-    <main class="main">
-      <div id="loading">Dashboard yuklanmoqda...</div>
+  <main class="main">
+    <div id="loading">Dashboard yuklanmoqda...</div>
 
-      <div id="dashboardContent">
-        <header class="topbar" id="overview">
-          <div>
-            <h1>Dashboard</h1>
-            <p>BRIDGE UZ shaxsiy boshqaruv panelingiz.</p>
-          </div>
+    <div id="dashboardContent">
+      <header class="topbar" id="overview">
+        <div>
+          <h1>Dashboard</h1>
+          <p>BRIDGE UZ shaxsiy boshqaruv panelingiz.</p>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeButton" type="button" title="Mavzuni almashtirish">☼</button>
+          <a href="index.html" class="icon-btn" aria-label="Bosh sahifa">⌂</a>
+        </div>
+      </header>
 
-          <div class="top-actions">
-            <button class="icon-btn" id="themeButton" type="button" title="Mavzuni almashtirish">☼</button>
-            <a href="index.html" class="icon-btn" aria-label="Bosh sahifa">⌂</a>
-          </div>
-        </header>
+      <section class="welcome">
+        <h2>Assalomu alaykum, <span id="welcomeName">Foydalanuvchi</span>!</h2>
+        <p>Xalqaro hamkorlik sari navbatdagi qadamingizni boshlang.</p>
+        <span class="welcome-tag">✦ BRIDGE UZ GLOBAL COMMUNITY</span>
+      </section>
 
-        <section class="welcome">
-          <h2>Assalomu alaykum, <span id="welcomeName">Foydalanuvchi</span>!</h2>
-          <p>Xalqaro hamkorlik sari navbatdagi qadamingizni boshlang.</p>
-          <span class="welcome-tag">✦ BRIDGE UZ GLOBAL COMMUNITY</span>
-        </section>
+      <section class="section">
+        <h2 class="section-title">Faoliyatingiz</h2>
+        <div class="stats">
+          <article class="stat-card">
+            <span>Mening loyihalarim</span>
+            <strong id="projectCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Hamkorlarim</span>
+            <strong id="partnerCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Yangi bildirishnomalar</span>
+            <strong id="notificationCount">0</strong>
+          </article>
+        </div>
+      </section>
 
-        <section class="section">
-          <h2 class="section-title">Faoliyatingiz</h2>
-          <div class="stats">
-            <article class="stat-card">
-              <span>Mening loyihalarim</span>
-              <strong id="projectCount">0</strong>
-            </article>
-            <article class="stat-card">
-              <span>Hamkorlarim</span>
-              <strong id="partnerCount">0</strong>
-            </article>
-            <article class="stat-card">
-              <span>Yangi bildirishnomalar</span>
-              <strong id="notificationCount">0</strong>
-            </article>
-          </div>
-        </section>
+      <section class="section" id="profile">
+        <h2 class="section-title">Shaxsiy ma’lumotlar</h2>
+        <div class="content-grid">
+          <article class="content-card">
+            <h3>Mening profilim</h3>
+            <div class="profile-details">
+              <div class="detail"><span>Ism</span><strong id="profileName">—</strong></div>
+              <div class="detail"><span>Email</span><strong id="profileEmail">—</strong></div>
+              <div class="detail"><span>Davlat</span><strong id="profileCountry">—</strong></div>
+              <div class="detail"><span>Shahar</span><strong id="profileCity">—</strong></div>
+              <div class="detail"><span>Universitet</span><strong id="profileUniversity">—</strong></div>
+              <div class="detail"><span>Hisob holati</span><strong class="status">Faol</strong></div>
+              <div class="detail"><span>A’zo bo‘lgan sana</span><strong id="createdDate">—</strong></div>
+            </div>
+            <button class="primary-btn" id="profileButton" type="button" style="margin-top:18px">Profilni tahrirlash</button>
+          </article>
 
-        <section class="section" id="profile">
-          <h2 class="section-title">Shaxsiy ma’lumotlar</h2>
-          <div class="content-grid">
-            <article class="content-card">
-              <h3>Mening profilim</h3>
-              <div class="profile-details">
-                <div class="detail"><span>Ism</span><strong id="profileName">—</strong></div>
-                <div class="detail"><span>Email</span><strong id="profileEmail">—</strong></div>
-                <div class="detail"><span>Davlat</span><strong id="profileCountry">—</strong></div>
-                <div class="detail"><span>Shahar</span><strong id="profileCity">—</strong></div>
-                <div class="detail"><span>Universitet</span><strong id="profileUniversity">—</strong></div>
-                <div class="detail"><span>Hisob holati</span><strong class="status">Faol</strong></div>
-                <div class="detail"><span>A’zo bo‘lgan sana</span><strong id="createdDate">—</strong></div>
+          <article class="content-card">
+            <h3>Keyingi qadam</h3>
+            <p>Profilingizni to‘ldiring, loyihalar yarating va xalqaro hamkorlik imkoniyatlaridan foydalaning.</p>
+            <button class="primary-btn" id="newProjectButton" type="button">+ Yangi loyiha yaratish</button>
+            <p class="notice">Profil va loyihalar Supabase bazasiga saqlanadi.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <h2 class="section-title">Mening loyihalarim</h2>
+        <div id="projectsList" class="item-list">
+          <div class="empty">Loyihalar yuklanmoqda...</div>
+        </div>
+      </section>
+
+      <section class="section" id="partners">
+        <h2 class="section-title">Hamkorlarim</h2>
+        <div id="partnersList" class="item-list">
+          <div class="empty">Hamkorlar yuklanmoqda...</div>
+        </div>
+      </section>
+
+      <section class="section" id="messages">
+        <h2 class="section-title">Xabarlar</h2>
+        <div class="chat-layout">
+          <aside class="chat-users">
+            <h3>Foydalanuvchilar</h3>
+            <input id="userSearch" type="search" placeholder="Foydalanuvchini qidirish...">
+            <div id="chatUsersList" class="chat-users-list">
+              <div class="empty">Foydalanuvchilar yuklanmoqda...</div>
+            </div>
+          </aside>
+
+          <div class="chat-window">
+            <div class="chat-header">
+              <div>
+                <strong id="chatPartnerName">Suhbatni tanlang</strong>
+                <small id="chatPartnerInfo">Xabar yozish uchun foydalanuvchini tanlang</small>
               </div>
-              <button class="primary-btn" id="profileButton" type="button" style="margin-top:18px">
-                Profilni tahrirlash
-              </button>
-            </article>
+            </div>
 
-            <article class="content-card">
-              <h3>Keyingi qadam</h3>
-              <p>
-                Profilingizni to‘ldiring, loyihalar yarating va xalqaro
-                hamkorlik imkoniyatlaridan foydalaning.
-              </p>
-              <button class="primary-btn" id="newProjectButton" type="button">
-                + Yangi loyiha yaratish
-              </button>
-              <p class="notice">
-                Profil va loyihalar Supabase bazasiga saqlanadi.
-              </p>
-            </article>
-          </div>
-        </section>
+            <div id="chatMessages" class="chat-messages">
+              <div class="empty">Suhbatni boshlash uchun foydalanuvchini tanlang.</div>
+            </div>
 
-        <section class="section" id="projects">
-          <h2 class="section-title">Mening loyihalarim</h2>
-          <div id="projectsList" class="item-list">
-            <div class="empty">Loyihalar yuklanmoqda...</div>
+            <form id="messageForm" class="chat-form">
+              <input id="messageInput" type="text" maxlength="5000"
+                placeholder="Xabaringizni yozing..." autocomplete="off" disabled required>
+              <button class="primary-btn" id="sendMessageButton" type="submit" disabled>Yuborish</button>
+            </form>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="section" id="partners">
-          <h2 class="section-title">Hamkorlarim</h2>
-          <div id="partnersList" class="item-list">
-            <div class="empty">Hamkorlar yuklanmoqda...</div>
-          </div>
-        </section>
+      <section class="section" id="notifications">
+        <h2 class="section-title">Bildirishnomalar</h2>
+        <div id="notificationsList" class="item-list">
+          <div class="empty">Bildirishnomalar yuklanmoqda...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
 
-        <section class="section" id="messages">
-          <h2 class="section-title">Xabarlar</h2>
-          <div class="content-card">
-            <p id="messagesInfo">
-              Xabarlar tizimi uchun ma’lumotlar bazasida messages jadvali hali yaratilmagan.
-            </p>
-          </div>
-        </section>
+<div id="toast" role="status" aria-live="polite"></div>
 
-        <section class="section" id="notifications">
-          <h2 class="section-title">Bildirishnomalar</h2>
-          <div id="notificationsList" class="item-list">
-            <div class="empty">Bildirishnomalar yuklanmoqda...</div>
-          </div>
-        </section>
+<div class="modal" id="profileModal" aria-hidden="true">
+  <div class="modal-card">
+    <h2>Profilni tahrirlash</h2>
+    <form id="profileForm">
+      <label class="modal-field">
+        <span>Ism va familiya</span>
+        <input id="editName" required minlength="3" maxlength="100">
+      </label>
+      <label class="modal-field">
+        <span>Davlat</span>
+        <input id="editCountry" maxlength="100">
+      </label>
+      <label class="modal-field">
+        <span>Shahar</span>
+        <input id="editCity" maxlength="100">
+      </label>
+      <label class="modal-field">
+        <span>Universitet</span>
+        <input id="editUniversity" maxlength="150">
+      </label>
+      <label class="modal-field">
+        <span>O‘zingiz haqingizda</span>
+        <textarea id="editBio" maxlength="1000"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button class="secondary-btn" type="button" id="closeProfileModal">Bekor qilish</button>
+        <button class="primary-btn" type="submit" id="saveProfileButton">Saqlash</button>
       </div>
-    </main>
+    </form>
   </div>
+</div>
 
-  <div id="toast" role="status" aria-live="polite"></div>
-
-  <div class="modal" id="profileModal" aria-hidden="true">
-    <div class="modal-card">
-      <h2>Profilni tahrirlash</h2>
-      <form id="profileForm">
-        <label class="modal-field">
-          <span>Ism va familiya</span>
-          <input id="editName" required minlength="3" maxlength="100">
-        </label>
-        <label class="modal-field">
-          <span>Davlat</span>
-          <input id="editCountry" maxlength="100">
-        </label>
-        <label class="modal-field">
-          <span>Shahar</span>
-          <input id="editCity" maxlength="100">
-        </label>
-        <label class="modal-field">
-          <span>Universitet</span>
-          <input id="editUniversity" maxlength="150">
-        </label>
-        <label class="modal-field">
-          <span>O‘zingiz haqingizda</span>
-          <textarea id="editBio" maxlength="1000"></textarea>
-        </label>
-        <div class="modal-actions">
-          <button class="secondary-btn" type="button" id="closeProfileModal">Bekor qilish</button>
-          <button class="primary-btn" type="submit" id="saveProfileButton">Saqlash</button>
-        </div>
-      </form>
-    </div>
+<div class="modal" id="projectModal" aria-hidden="true">
+  <div class="modal-card">
+    <h2>Yangi loyiha</h2>
+    <form id="projectForm">
+      <label class="modal-field">
+        <span>Loyiha nomi</span>
+        <input id="projectTitle" required maxlength="150">
+      </label>
+      <label class="modal-field">
+        <span>Tavsif</span>
+        <textarea id="projectDescription" maxlength="3000"></textarea>
+      </label>
+      <label class="modal-field">
+        <span>Kategoriya</span>
+        <input id="projectCategory" maxlength="100" placeholder="Masalan: IT, Ta’lim">
+      </label>
+      <div class="modal-actions">
+        <button class="secondary-btn" type="button" id="closeProjectModal">Bekor qilish</button>
+        <button class="primary-btn" type="submit" id="saveProjectButton">Loyiha yaratish</button>
+      </div>
+    </form>
   </div>
+</div>
 
-  <div class="modal" id="projectModal" aria-hidden="true">
-    <div class="modal-card">
-      <h2>Yangi loyiha</h2>
-      <form id="projectForm">
-        <label class="modal-field">
-          <span>Loyiha nomi</span>
-          <input id="projectTitle" required maxlength="150">
-        </label>
-        <label class="modal-field">
-          <span>Tavsif</span>
-          <textarea id="projectDescription" maxlength="3000"></textarea>
-        </label>
-        <label class="modal-field">
-          <span>Kategoriya</span>
-          <input id="projectCategory" maxlength="100" placeholder="Masalan: IT, Ta’lim">
-        </label>
-        <div class="modal-actions">
-          <button class="secondary-btn" type="button" id="closeProjectModal">Bekor qilish</button>
-          <button class="primary-btn" type="submit" id="saveProjectButton">Loyiha yaratish</button>
-        </div>
-      </form>
-    </div>
-  </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/supabase-config.js"></script>
+<script>
+(() => {
+  "use strict";
 
-  <script>
-    (() => {
-      "use strict";
+  const $ = selector => document.querySelector(selector);
+  const client = window.bridgeSupabase;
 
-      const $ = (selector) => document.querySelector(selector);
-      const client = window.bridgeSupabase;
+  const loading = $("#loading");
+  const content = $("#dashboardContent");
 
-      const loading = $("#loading");
-      const content = $("#dashboardContent");
+  let currentUser = null;
+  let currentProfile = null;
+  let selectedPartner = null;
+  let chatRefreshTimer = null;
+  let messagesLoading = false;
+  let lastMessageId = null;
 
-      let currentUser = null;
-      let currentProfile = null;
+  function toast(message) {
+    const element = $("#toast");
+    element.textContent = message;
+    element.style.display = "block";
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => {
+      element.style.display = "none";
+    }, 3500);
+  }
 
-      function toast(message) {
-        const element = $("#toast");
-        element.textContent = message;
-        element.style.display = "block";
+  function setText(selector, value) {
+    const element = $(selector);
+    if (element) element.textContent = value || "—";
+  }
 
-        clearTimeout(toast.timer);
-        toast.timer = setTimeout(() => {
-          element.style.display = "none";
-        }, 3500);
-      }
+  function showError(message) {
+    loading.textContent = message;
+    loading.style.display = "block";
+  }
 
-      function setTheme(theme) {
-        document.body.classList.toggle("dark", theme === "dark");
-        $("#themeButton").textContent = theme === "dark" ? "☾" : "☼";
+  function setTheme(theme) {
+    document.body.classList.toggle("dark", theme === "dark");
+    $("#themeButton").textContent = theme === "dark" ? "☾" : "☼";
+    try {
+      localStorage.setItem("bridge-theme", theme);
+    } catch (error) {
+      console.warn("Theme saqlanmadi:", error);
+    }
+  }
 
-        try {
-          localStorage.setItem("bridge-theme", theme);
-        } catch (error) {
-          console.warn("Theme saqlanmadi:", error);
-        }
-      }
+  try {
+    setTheme(localStorage.getItem("bridge-theme") || "light");
+  } catch (error) {
+    setTheme("light");
+  }
 
-      try {
-        setTheme(localStorage.getItem("bridge-theme") || "light");
-      } catch (error) {
-        setTheme("light");
-      }
+  $("#themeButton").addEventListener("click", () => {
+    setTheme(document.body.classList.contains("dark") ? "light" : "dark");
+  });
 
-      $("#themeButton").addEventListener("click", () => {
-        const next = document.body.classList.contains("dark") ? "light" : "dark";
-        setTheme(next);
-      });
+  function showModal(selector) {
+    const modal = $(selector);
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
 
-      function showError(message) {
-        loading.textContent = message;
-        loading.style.display = "block";
-      }
+  function hideModal(selector) {
+    const modal = $(selector);
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
 
-      function setText(selector, value) {
-        const element = $(selector);
-        if (element) element.textContent = value || "—";
-      }
+  $("#closeProfileModal").addEventListener("click", () => hideModal("#profileModal"));
+  $("#closeProjectModal").addEventListener("click", () => hideModal("#projectModal"));
 
-      function showModal(selector) {
-        const modal = $(selector);
-        modal.classList.add("open");
-        modal.setAttribute("aria-hidden", "false");
-      }
-
-      function hideModal(selector) {
-        const modal = $(selector);
+  document.querySelectorAll(".modal").forEach(modal => {
+    modal.addEventListener("click", event => {
+      if (event.target === modal) {
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
       }
+    });
+  });
 
-      $("#closeProfileModal").addEventListener("click", () => hideModal("#profileModal"));
-      $("#closeProjectModal").addEventListener("click", () => hideModal("#projectModal"));
+  function renderProfile(profile, user) {
+    currentProfile = profile || {};
 
-      // Modal tashqarisiga bosilganda yopish.
-      document.querySelectorAll(".modal").forEach(modal => {
-        modal.addEventListener("click", event => {
-          if (event.target === modal) {
-            modal.classList.remove("open");
-            modal.setAttribute("aria-hidden", "true");
-          }
-        });
+    const name =
+      profile?.full_name ||
+      user.user_metadata?.full_name ||
+      user.email?.split("@")[0] ||
+      "Foydalanuvchi";
+
+    setText("#welcomeName", name);
+    setText("#profileName", name);
+    setText("#profileEmail", user.email);
+    setText("#profileCountry", profile?.country);
+    setText("#profileCity", profile?.city);
+    setText("#profileUniversity", profile?.university);
+    setText("#miniName", name);
+
+    const initials = name.split(/\s+/)
+      .filter(Boolean).slice(0, 2)
+      .map(part => part[0].toUpperCase()).join("");
+
+    setText("#miniAvatar", initials || "B");
+
+    setText(
+      "#createdDate",
+      user.created_at
+        ? new Date(user.created_at).toLocaleDateString("uz-UZ")
+        : "—"
+    );
+
+    $("#editName").value = profile?.full_name || name;
+    $("#editCountry").value = profile?.country || "";
+    $("#editCity").value = profile?.city || "";
+    $("#editUniversity").value = profile?.university || "";
+    $("#editBio").value = profile?.bio || "";
+  }
+
+  async function loadProfile() {
+    const { data, error } = await client
+      .from("profiles")
+      .select("*")
+      .eq("id", currentUser.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      const name = currentUser.user_metadata?.full_name || "";
+
+      const { data: inserted, error: insertError } = await client
+        .from("profiles")
+        .insert({ id: currentUser.id, full_name: name })
+        .select()
+        .single();
+
+      if (insertError) throw insertError;
+
+      renderProfile(inserted, currentUser);
+      return;
+    }
+
+    renderProfile(data, currentUser);
+  }
+
+  async function loadProjects() {
+    const list = $("#projectsList");
+
+    const { data, error } = await client
+      .from("projects")
+      .select("id,title,description,category,status,created_at")
+      .eq("owner_id", currentUser.id)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      list.textContent = "Loyihalarni yuklab bo‘lmadi: " + error.message;
+      console.error("Projects:", error);
+      return;
+    }
+
+    const projects = data || [];
+    setText("#projectCount", String(projects.length));
+
+    list.replaceChildren();
+
+    if (!projects.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "Hozircha loyihalaringiz yo‘q. Birinchi loyihangizni yarating.";
+      list.append(empty);
+      return;
+    }
+
+    projects.forEach(project => {
+      const card = document.createElement("article");
+      card.className = "data-item";
+
+      const title = document.createElement("h4");
+      title.textContent = project.title || "Nomsiz loyiha";
+
+      const description = document.createElement("p");
+      description.textContent = project.description || "Tavsif kiritilmagan.";
+
+      const meta = document.createElement("small");
+      meta.textContent =
+        `${project.category || "Umumiy"} · ${project.status || "open"} · ` +
+        (project.created_at
+          ? new Date(project.created_at).toLocaleDateString("uz-UZ")
+          : "");
+
+      card.append(title, description, meta);
+      list.append(card);
+    });
+  }
+
+  async function loadPartners() {
+    const list = $("#partnersList");
+
+    const { data, error } = await client
+      .from("connection_requests")
+      .select("sender_id,receiver_id")
+      .eq("status", "accepted")
+      .or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`);
+
+    if (error) {
+      list.textContent = "Hamkorlarni yuklab bo‘lmadi: " + error.message;
+      console.error("Partners:", error);
+      return;
+    }
+
+    const partnerIds = [...new Set((data || []).map(item =>
+      item.sender_id === currentUser.id ? item.receiver_id : item.sender_id
+    ))];
+
+    setText("#partnerCount", String(partnerIds.length));
+    list.replaceChildren();
+
+    if (!partnerIds.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "Hozircha tasdiqlangan hamkorlaringiz yo‘q.";
+      list.append(empty);
+      return;
+    }
+
+    const { data: profiles, error: profileError } = await client
+      .from("profiles")
+      .select("id,full_name,country,university")
+      .in("id", partnerIds);
+
+    if (profileError) {
+      list.textContent = "Hamkor profillarini yuklab bo‘lmadi: " + profileError.message;
+      console.error("Partner profiles:", profileError);
+      return;
+    }
+
+    (profiles || []).forEach(profile => {
+      const card = document.createElement("article");
+      card.className = "data-item";
+
+      const title = document.createElement("h4");
+      title.textContent = profile.full_name || "BRIDGE UZ a'zosi";
+
+      const description = document.createElement("p");
+      description.textContent =
+        [profile.university, profile.country].filter(Boolean).join(" · ") ||
+        "Qo‘shimcha ma'lumot yo‘q.";
+
+      const chatButton = document.createElement("button");
+      chatButton.type = "button";
+      chatButton.className = "secondary-btn";
+      chatButton.style.marginTop = "12px";
+      chatButton.textContent = "Xabar yozish";
+      chatButton.addEventListener("click", async () => {
+        await selectChatUser(profile);
+        $("#messages").scrollIntoView({ behavior: "smooth" });
       });
 
-      function renderProfile(profile, user) {
-        const name =
-          profile?.full_name ||
-          user.user_metadata?.full_name ||
-          user.email?.split("@")[0] ||
-          "Foydalanuvchi";
-
-        currentProfile = profile || {};
-
-        setText("#welcomeName", name);
-        setText("#profileName", name);
-        setText("#profileEmail", user.email);
-        setText("#profileCountry", profile?.country);
-        setText("#profileCity", profile?.city);
-        setText("#profileUniversity", profile?.university);
-        setText("#miniName", name);
-
-        const initials = name
-          .split(/\s+/)
-          .filter(Boolean)
-          .slice(0, 2)
-          .map(part => part[0].toUpperCase())
-          .join("");
-
-        setText("#miniAvatar", initials || "B");
-
-        setText(
-          "#createdDate",
-          user.created_at
-            ? new Date(user.created_at).toLocaleDateString("uz-UZ")
-            : "—"
-        );
-
-        $("#editName").value = profile?.full_name || name;
-        $("#editCountry").value = profile?.country || "";
-        $("#editCity").value = profile?.city || "";
-        $("#editUniversity").value = profile?.university || "";
-        $("#editBio").value = profile?.bio || "";
-      }
-
-      async function loadProfile() {
-        const { data, error } = await client
-          .from("profiles")
-          .select("*")
-          .eq("id", currentUser.id)
-          .maybeSingle();
-
-        if (error) throw error;
-
-        if (!data) {
-          const name = currentUser.user_metadata?.full_name || "";
-
-          const { data: inserted, error: insertError } = await client
-            .from("profiles")
-            .insert({
-              id: currentUser.id,
-              full_name: name
-            })
-            .select()
-            .single();
-
-          if (insertError) throw insertError;
-          renderProfile(inserted, currentUser);
-          return;
-        }
-
-        renderProfile(data, currentUser);
-      }
-
-      async function loadProjects() {
-        const list = $("#projectsList");
-
-        const { data, error } = await client
-          .from("projects")
-          .select("id,title,description,category,status,created_at")
-          .eq("owner_id", currentUser.id)
-          .order("created_at", { ascending: false });
-
-        if (error) {
-          list.innerHTML = '<div class="empty">Loyihalarni yuklab bo‘lmadi. Jadval va RLS sozlamalarini tekshiring.</div>';
-          console.error("Projects:", error);
-          return;
-        }
-
-        const projects = data || [];
-        setText("#projectCount", projects.length);
-
-        if (!projects.length) {
-          list.innerHTML = '<div class="empty">Hozircha loyihalaringiz yo‘q. Birinchi loyihangizni yarating.</div>';
-          return;
-        }
-
-        list.replaceChildren();
-
-        projects.forEach(project => {
-          const card = document.createElement("article");
-          card.className = "data-item";
-
-          const title = document.createElement("h4");
-          title.textContent = project.title;
-
-          const description = document.createElement("p");
-          description.textContent = project.description || "Tavsif kiritilmagan.";
-
-          const meta = document.createElement("small");
-          meta.textContent =
-            `${project.category || "Umumiy"} · ${project.status} · ` +
-            new Date(project.created_at).toLocaleDateString("uz-UZ");
-
-          card.append(title, description, meta);
-          list.append(card);
-        });
-      }
-
-      async function loadPartners() {
-        const list = $("#partnersList");
-
-        const { data, error } = await client
-          .from("connection_requests")
-          .select("sender_id,receiver_id")
-          .eq("status", "accepted")
-          .or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`);
-
-        if (error) {
-          list.innerHTML = '<div class="empty">Hamkorlarni yuklab bo‘lmadi. Bazadagi RLS siyosatini tekshiring.</div>';
-          console.error("Partners:", error);
-          return;
-        }
-
-        const partnerIds = [...new Set((data || []).map(item =>
-          item.sender_id === currentUser.id ? item.receiver_id : item.sender_id
-        ))];
-
-        setText("#partnerCount", partnerIds.length);
-
-        if (!partnerIds.length) {
-          list.innerHTML = '<div class="empty">Hozircha tasdiqlangan hamkorlaringiz yo‘q.</div>';
-          return;
-        }
-
-        const { data: profiles, error: profileError } = await client
-          .from("profiles")
-          .select("id,full_name,country,university")
-          .in("id", partnerIds);
-
-        if (profileError) {
-          list.innerHTML = '<div class="empty">Hamkor profillarini yuklab bo‘lmadi.</div>';
-          return;
-        }
-
-        list.replaceChildren();
-
-        (profiles || []).forEach(profile => {
-          const card = document.createElement("article");
-          card.className = "data-item";
-
-          const title = document.createElement("h4");
-          title.textContent = profile.full_name || "BRIDGE UZ a’zosi";
-
-          const description = document.createElement("p");
-          description.textContent = [
-            profile.university,
-            profile.country
-          ].filter(Boolean).join(" · ") || "Qo‘shimcha ma’lumot yo‘q.";
-
-          card.append(title, description);
-          list.append(card);
-        });
-      }
-
-      async function loadNotifications() {
-        const list = $("#notificationsList");
-
-        const { data, error } = await client
-          .from("notifications")
-          .select("id,title,body,is_read,created_at")
-          .eq("user_id", currentUser.id)
-          .order("created_at", { ascending: false })
-          .limit(30);
-
-        if (error) {
-          list.innerHTML = '<div class="empty">Bildirishnomalarni yuklab bo‘lmadi. Jadval va RLS sozlamalarini tekshiring.</div>';
-          console.error("Notifications:", error);
-          return;
-        }
-
-        const notifications = data || [];
-        const unread = notifications.filter(item => !item.is_read).length;
-
-        setText("#notificationCount", unread);
-
-        if (!notifications.length) {
-          list.innerHTML = '<div class="empty">Hozircha bildirishnomalar yo‘q.</div>';
-          return;
-        }
-
-        list.replaceChildren();
-
-        notifications.forEach(item => {
-          const card = document.createElement("article");
-          card.className = "data-item";
-
-          const title = document.createElement("h4");
-          title.textContent = item.title + (item.is_read ? "" : " · Yangi");
-
-          const body = document.createElement("p");
-          body.textContent = item.body || "";
-
-          const date = document.createElement("small");
-          date.textContent = new Date(item.created_at).toLocaleString("uz-UZ");
-
-          card.append(title, body, date);
-
-          if (!item.is_read) {
-            const button = document.createElement("button");
-            button.className = "secondary-btn";
-            button.type = "button";
-            button.textContent = "O‘qildi deb belgilash";
-            button.style.marginTop = "12px";
-
-            button.addEventListener("click", async () => {
-              button.disabled = true;
-
-              const { error: updateError } = await client
-                .from("notifications")
-                .update({ is_read: true })
-                .eq("id", item.id)
-                .eq("user_id", currentUser.id);
-
-              if (updateError) {
-                button.disabled = false;
-                toast("Bildirishnomani yangilab bo‘lmadi.");
-                return;
-              }
-
-              toast("Bildirishnoma o‘qildi deb belgilandi.");
-              await loadNotifications();
-            });
-
-            card.append(button);
-          }
-
-          list.append(card);
-        });
-      }
-
-      async function refreshDashboard() {
-        await Promise.allSettled([
-          loadProjects(),
-          loadPartners(),
-          loadNotifications()
-        ]);
-      }
-
-      $("#profileButton").addEventListener("click", () => {
-        showModal("#profileModal");
-      });
-
-      $("#profileForm").addEventListener("submit", async event => {
-        event.preventDefault();
-
-        const button = $("#saveProfileButton");
-        button.disabled = true;
-        button.textContent = "Saqlanmoqda...";
-
-        const updates = {
-          id: currentUser.id,
-          full_name: $("#editName").value.trim(),
-          country: $("#editCountry").value.trim(),
-          city: $("#editCity").value.trim(),
-          university: $("#editUniversity").value.trim(),
-          bio: $("#editBio").value.trim(),
-          updated_at: new Date().toISOString()
-        };
-
-        try {
-          if (updates.full_name.length < 3) {
-            throw new Error("Ism va familiya kamida 3 ta belgidan iborat bo‘lsin.");
-          }
-
-          const { data, error } = await client
-            .from("profiles")
-            .upsert(updates, { onConflict: "id" })
-            .select()
-            .single();
-
-          if (error) throw error;
-
-          renderProfile(data, currentUser);
-          hideModal("#profileModal");
-          toast("Profil muvaffaqiyatli saqlandi.");
-
-        } catch (error) {
-          toast(error.message || "Profilni saqlashda xatolik.");
-        } finally {
-          button.disabled = false;
-          button.textContent = "Saqlash";
-        }
-      });
-
-      $("#newProjectButton").addEventListener("click", () => {
-        $("#projectForm").reset();
-        showModal("#projectModal");
-      });
-
-      $("#projectForm").addEventListener("submit", async event => {
-        event.preventDefault();
-
-        const button = $("#saveProjectButton");
-        button.disabled = true;
-        button.textContent = "Yaratilmoqda...";
-
-        try {
-          const project = {
-            owner_id: currentUser.id,
-            title: $("#projectTitle").value.trim(),
-            description: $("#projectDescription").value.trim(),
-            category: $("#projectCategory").value.trim() || null,
-            status: "open"
-          };
-
-          if (!project.title) {
-            throw new Error("Loyiha nomini kiriting.");
-          }
-
-          const { error } = await client
-            .from("projects")
-            .insert(project);
-
-          if (error) throw error;
-
-          hideModal("#projectModal");
-          toast("Yangi loyiha yaratildi.");
-          await loadProjects();
-
-        } catch (error) {
-          toast(error.message || "Loyiha yaratishda xatolik.");
-        } finally {
-          button.disabled = false;
-          button.textContent = "Loyiha yaratish";
-        }
-      });
-
-      $("#logoutButton").addEventListener("click", async () => {
-        const button = $("#logoutButton");
-        button.disabled = true;
-        button.textContent = "Chiqilmoqda...";
-
-        try {
-          const { error } = await client.auth.signOut();
-          if (error) throw error;
-
-          window.location.replace("auth.html");
-        } catch (error) {
-          toast(error.message || "Tizimdan chiqishda xatolik.");
-          button.disabled = false;
-          button.textContent = "↪ Tizimdan chiqish";
-        }
-      });
-
-      // Menyudagi faol bo‘limni ko‘rsatish.
-      document.querySelectorAll(".nav a").forEach(link => {
-        link.addEventListener("click", () => {
-          document.querySelectorAll(".nav a").forEach(item =>
-            item.classList.remove("active")
-          );
-          link.classList.add("active");
-        });
-      });
-
-      async function initDashboard() {
-        if (!client || !client.auth) {
-          showError("Supabase sozlanmagan. js/supabase-config.js faylini tekshiring.");
-          return;
-        }
-
-        try {
-          const { data, error } = await client.auth.getSession();
-          if (error) throw error;
-
-          if (!data.session) {
-            window.location.replace("auth.html");
+      card.append(title, description, chatButton);
+      list.append(card);
+    });
+  }
+
+  async function loadNotifications() {
+    const list = $("#notificationsList");
+
+    const { data, error } = await client
+      .from("notifications")
+      .select("id,title,body,is_read,created_at")
+      .eq("user_id", currentUser.id)
+      .order("created_at", { ascending: false })
+      .limit(30);
+
+    if (error) {
+      list.textContent = "Bildirishnomalarni yuklab bo‘lmadi: " + error.message;
+      console.error("Notifications:", error);
+      return;
+    }
+
+    const notifications = data || [];
+    setText("#notificationCount", String(notifications.filter(item => !item.is_read).length));
+    list.replaceChildren();
+
+    if (!notifications.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "Hozircha bildirishnomalar yo‘q.";
+      list.append(empty);
+      return;
+    }
+
+    notifications.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "data-item";
+
+      const title = document.createElement("h4");
+      title.textContent = item.title + (item.is_read ? "" : " · Yangi");
+
+      const body = document.createElement("p");
+      body.textContent = item.body || "";
+
+      const date = document.createElement("small");
+      date.textContent = item.created_at
+        ? new Date(item.created_at).toLocaleString("uz-UZ")
+        : "";
+
+      card.append(title, body, date);
+
+      if (!item.is_read) {
+        const button = document.createElement("button");
+        button.className = "secondary-btn";
+        button.type = "button";
+        button.style.marginTop = "12px";
+        button.textContent = "O‘qildi deb belgilash";
+
+        button.addEventListener("click", async () => {
+          button.disabled = true;
+
+          const { error: updateError } = await client
+            .from("notifications")
+            .update({ is_read: true })
+            .eq("id", item.id)
+            .eq("user_id", currentUser.id);
+
+          if (updateError) {
+            button.disabled = false;
+            toast("Yangilashda xatolik: " + updateError.message);
             return;
           }
 
-          currentUser = data.session.user;
+          toast("Bildirishnoma o‘qildi deb belgilandi.");
+          await loadNotifications();
+        });
 
-          await loadProfile();
+        card.append(button);
+      }
 
-          loading.style.display = "none";
-          content.style.display = "block";
+      list.append(card);
+    });
+  }
 
-          await refreshDashboard();
+  // CHAT: foydalanuvchilarni yuklash
+  async function loadChatUsers() {
+    const list = $("#chatUsersList");
+    list.textContent = "Foydalanuvchilar yuklanmoqda...";
 
-        } catch (error) {
-          console.error("Dashboard:", error);
-          showError(error.message || "Dashboard yuklanmadi.");
+    const { data, error } = await client
+      .from("profiles")
+      .select("id,full_name,country,university")
+      .neq("id", currentUser.id)
+      .order("full_name", { ascending: true });
+
+    if (error) {
+      list.textContent = "Foydalanuvchilarni yuklab bo‘lmadi: " + error.message;
+      console.error("Chat users:", error);
+      return;
+    }
+
+    list.replaceChildren();
+
+    const users = data || [];
+
+    if (!users.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "Hozircha boshqa foydalanuvchilar mavjud emas.";
+      list.append(empty);
+      return;
+    }
+
+    users.forEach(user => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "chat-user";
+      button.dataset.userId = user.id;
+
+      const name = document.createElement("strong");
+      name.textContent = user.full_name || "BRIDGE UZ a'zosi";
+
+      const info = document.createElement("small");
+      info.textContent =
+        [user.university, user.country].filter(Boolean).join(" · ") ||
+        "Platforma a'zosi";
+
+      button.append(name, info);
+
+      button.addEventListener("click", () => selectChatUser(user));
+      list.append(button);
+    });
+
+    filterChatUsers();
+  }
+
+  function filterChatUsers() {
+    const query = $("#userSearch").value.trim().toLowerCase();
+
+    document.querySelectorAll(".chat-user").forEach(button => {
+      button.style.display = button.textContent.toLowerCase().includes(query)
+        ? ""
+        : "none";
+    });
+  }
+
+  $("#userSearch").addEventListener("input", filterChatUsers);
+
+  async function selectChatUser(user) {
+    selectedPartner = user;
+    lastMessageId = null;
+
+    document.querySelectorAll(".chat-user").forEach(button => {
+      button.classList.toggle("active", button.dataset.userId === user.id);
+    });
+
+    setText("#chatPartnerName", user.full_name || "BRIDGE UZ a'zosi");
+    setText(
+      "#chatPartnerInfo",
+      [user.university, user.country].filter(Boolean).join(" · ") ||
+      "BRIDGE UZ foydalanuvchisi"
+    );
+
+    $("#messageInput").disabled = false;
+    $("#sendMessageButton").disabled = false;
+    $("#chatMessages").textContent = "Xabarlar yuklanmoqda...";
+
+    await loadMessages();
+    $("#messageInput").focus();
+  }
+
+  // CHAT: suhbat tarixini olish
+  async function loadMessages() {
+    if (!selectedPartner || messagesLoading || !currentUser) return;
+
+    messagesLoading = true;
+    const list = $("#chatMessages");
+
+    try {
+      const { data, error } = await client
+        .from("messages")
+        .select("id,sender_id,receiver_id,content,is_read,created_at")
+        .or(
+          `and(sender_id.eq.${currentUser.id},receiver_id.eq.${selectedPartner.id}),and(sender_id.eq.${selectedPartner.id},receiver_id.eq.${currentUser.id})`
+        )
+        .order("created_at", { ascending: false })
+        .limit(100);
+
+      if (error) throw error;
+
+      const messages = (data || []).reverse();
+      const newestId = messages.length
+        ? messages[messages.length - 1].id
+        : null;
+
+      // O'zgarish bo'lmasa DOMni qayta chizmaslik.
+      if (String(newestId) === String(lastMessageId) &&
+          !messages.some(message =>
+            message.receiver_id === currentUser.id && !message.is_read
+          )) {
+        return;
+      }
+
+      const wasNearBottom =
+        list.scrollHeight - list.scrollTop - list.clientHeight < 100;
+
+      list.replaceChildren();
+
+      if (!messages.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Hali xabarlar yo‘q. Birinchi xabaringizni yuboring.";
+        list.append(empty);
+      }
+
+      const unreadIds = [];
+
+      messages.forEach(message => {
+        const mine = message.sender_id === currentUser.id;
+
+        const bubble = document.createElement("div");
+        bubble.className = mine ? "chat-bubble mine" : "chat-bubble";
+
+        const text = document.createElement("p");
+        text.textContent = message.content;
+
+        const time = document.createElement("small");
+        const dateText = message.created_at
+          ? new Date(message.created_at).toLocaleString("uz-UZ")
+          : "";
+
+        time.textContent = dateText +
+          (mine ? (message.is_read ? " · O‘qildi" : " · Yuborildi") : "");
+
+        bubble.append(text, time);
+        list.append(bubble);
+
+        if (!mine &&
+            message.receiver_id === currentUser.id &&
+            !message.is_read) {
+          unreadIds.push(message.id);
+        }
+      });
+
+      lastMessageId = newestId;
+
+      if (wasNearBottom || !messages.length) {
+        list.scrollTop = list.scrollHeight;
+      }
+
+      if (unreadIds.length) {
+        const { error: readError } = await client
+          .from("messages")
+          .update({ is_read: true })
+          .in("id", unreadIds);
+
+        if (readError) {
+          console.error("Xabar o‘qilganini belgilash:", readError);
         }
       }
 
-      initDashboard();
-    })();
-  </script>
+    } catch (error) {
+      console.error("Messages:", error);
+      list.textContent = "Xabarlarni yuklashda xatolik: " + error.message;
+    } finally {
+      messagesLoading = false;
+    }
+  }
+
+  // CHAT: xabar yuborish
+  $("#messageForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!selectedPartner) {
+      toast("Avval suhbatdoshni tanlang.");
+      return;
+    }
+
+    const input = $("#messageInput");
+    const button = $("#sendMessageButton");
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    button.disabled = true;
+
+    try {
+      const { error } = await client
+        .from("messages")
+        .insert({
+          sender_id: currentUser.id,
+          receiver_id: selectedPartner.id,
+          content: message
+        });
+
+      if (error) throw error;
+
+      input.value = "";
+      lastMessageId = null;
+      await loadMessages();
+
+    } catch (error) {
+      console.error("Send message:", error);
+      toast("Xabar yuborilmadi: " + error.message);
+    } finally {
+      button.disabled = false;
+      input.focus();
+    }
+  });
+
+  async function refreshDashboard() {
+    await Promise.allSettled([
+      loadProjects(),
+      loadPartners(),
+      loadNotifications()
+    ]);
+  }
+
+  // Profilni tahrirlash
+  $("#profileButton").addEventListener("click", () => showModal("#profileModal"));
+
+  $("#profileForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = $("#saveProfileButton");
+    button.disabled = true;
+    button.textContent = "Saqlanmoqda...";
+
+    const updates = {
+      id: currentUser.id,
+      full_name: $("#editName").value.trim(),
+      country: $("#editCountry").value.trim(),
+      city: $("#editCity").value.trim(),
+      university: $("#editUniversity").value.trim(),
+      bio: $("#editBio").value.trim(),
+      updated_at: new Date().toISOString()
+    };
+
+    try {
+      if (updates.full_name.length < 3) {
+        throw new Error("Ism va familiya kamida 3 ta belgidan iborat bo‘lsin.");
+      }
+
+      const { data, error } = await client
+        .from("profiles")
+        .upsert(updates, { onConflict: "id" })
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      renderProfile(data, currentUser);
+      hideModal("#profileModal");
+      toast("Profil muvaffaqiyatli saqlandi.");
+
+    } catch (error) {
+      toast(error.message || "Profilni saqlashda xatolik.");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Saqlash";
+    }
+  });
+
+  // Yangi loyiha
+  $("#newProjectButton").addEventListener("click", () => {
+    $("#projectForm").reset();
+    showModal("#projectModal");
+  });
+
+  $("#projectForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = $("#saveProjectButton");
+    button.disabled = true;
+    button.textContent = "Yaratilmoqda...";
+
+    try {
+      const project = {
+        owner_id: currentUser.id,
+        title: $("#projectTitle").value.trim(),
+        description: $("#projectDescription").value.trim(),
+        category: $("#projectCategory").value.trim() || null,
+        status: "open"
+      };
+
+      if (!project.title) throw new Error("Loyiha nomini kiriting.");
+
+      const { error } = await client.from("projects").insert(project);
+      if (error) throw error;
+
+      hideModal("#projectModal");
+      toast("Yangi loyiha yaratildi.");
+      await loadProjects();
+
+    } catch (error) {
+      toast(error.message || "Loyiha yaratishda xatolik.");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Loyiha yaratish";
+    }
+  });
+
+  // Tizimdan chiqish
+  $("#logoutButton").addEventListener("click", async () => {
+    const button = $("#logoutButton");
+    button.disabled = true;
+    button.textContent = "Chiqilmoqda...";
+
+    if (chatRefreshTimer) clearInterval(chatRefreshTimer);
+
+    try {
+      const { error } = await client.auth.signOut();
+      if (error) throw error;
+      window.location.replace("auth.html");
+    } catch (error) {
+      toast(error.message || "Tizimdan chiqishda xatolik.");
+      button.disabled = false;
+      button.textContent = "↪ Tizimdan chiqish";
+    }
+  });
+
+  // Menyu faol holati
+  document.querySelectorAll(".nav a").forEach(link => {
+    link.addEventListener("click", () => {
+      document.querySelectorAll(".nav a").forEach(item =>
+        item.classList.remove("active")
+      );
+      link.classList.add("active");
+    });
+  });
+
+  // Dashboardni ishga tushirish
+  async function initDashboard() {
+    if (!client || !client.auth) {
+      showError("Supabase sozlanmagan. js/supabase-config.js faylini tekshiring.");
+      return;
+    }
+
+    try {
+      const { data, error } = await client.auth.getSession();
+      if (error) throw error;
+
+      if (!data.session) {
+        window.location.replace("auth.html");
+        return;
+      }
+
+      currentUser = data.session.user;
+
+      await loadProfile();
+
+      loading.style.display = "none";
+      content.style.display = "block";
+
+      await refreshDashboard();
+      await loadChatUsers();
+
+      if (chatRefreshTimer) clearInterval(chatRefreshTimer);
+
+      chatRefreshTimer = setInterval(() => {
+        if (selectedPartner && !document.hidden) {
+          loadMessages();
+        }
+      }, 5000);
+
+    } catch (error) {
+      console.error("Dashboard:", error);
+      showError("Dashboard yuklanmadi: " + error.message);
+    }
+  }
+
+  initDashboard();
+
+})();
+</script>
 </body>
 </html>
