@@ -37,7 +37,9 @@ body.dark {
 }
 * {box-sizing:border-box}
 body {
-  margin:0;background:var(--bg);color:var(--text);
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
   font-family:"DM Sans",sans-serif;
   transition:background .2s,color .2s;
 }
@@ -45,6 +47,7 @@ button,input,textarea,select {font:inherit}
 button {cursor:pointer}
 button:disabled {opacity:.55;cursor:not-allowed}
 a {color:inherit;text-decoration:none}
+
 .layout {
   min-height:100vh;
   display:grid;
@@ -54,209 +57,428 @@ a {color:inherit;text-decoration:none}
   background:var(--surface);
   border-right:1px solid var(--line);
   padding:25px 18px;
-  display:flex;flex-direction:column;
+  display:flex;
+  flex-direction:column;
 }
 .brand {
-  display:flex;align-items:center;gap:10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
   font-family:Manrope,sans-serif;
-  font-weight:800;font-size:21px;
+  font-weight:800;
+  font-size:21px;
   margin:5px 8px 38px;
 }
 .brand span:last-child {color:var(--blue)}
 .brand-icon {
-  width:35px;height:35px;display:grid;place-items:center;
-  border-radius:11px;background:var(--blue);color:white;
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:var(--blue);
+  color:white;
 }
 .nav-label {
-  margin:0 10px 12px;color:var(--muted);
-  font-size:10px;font-weight:700;letter-spacing:1.3px;
+  margin:0 10px 12px;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.3px;
 }
 .nav {display:grid;gap:7px}
 .nav a {
-  padding:13px 12px;border-radius:10px;
-  color:var(--muted);font-size:13px;font-weight:600;
-  display:flex;gap:12px;align-items:center;
+  padding:13px 12px;
+  border-radius:10px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+  display:flex;
+  gap:12px;
+  align-items:center;
 }
 .nav a.active,.nav a:hover {
-  color:var(--blue);background:var(--surface2);
+  color:var(--blue);
+  background:var(--surface2);
 }
 .sidebar-bottom {margin-top:auto;padding-top:25px}
 .profile-mini {
   border-top:1px solid var(--line);
   padding:20px 5px 0;
-  display:flex;align-items:center;gap:10px;min-width:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
 }
 .avatar {
-  width:40px;height:40px;border-radius:50%;
-  display:grid;place-items:center;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
   background:linear-gradient(135deg,#246bdb,#70a8ff);
-  color:white;font-weight:800;flex-shrink:0;
+  color:white;
+  font-weight:800;
+  flex-shrink:0;
 }
 .profile-mini div:last-child {min-width:0}
 .profile-mini strong,.profile-mini small {
-  display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
 .profile-mini strong {font-size:12px}
-.profile-mini small {color:var(--muted);font-size:10px;margin-top:4px}
-.logout-btn {
-  width:100%;margin-top:15px;color:var(--danger);
-  background:#dc626214;border:0;border-radius:9px;
-  padding:11px 15px;text-align:left;font-size:12px;font-weight:700;
+.profile-mini small {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:4px;
 }
-.main {min-width:0;padding:28px clamp(18px,4vw,48px)}
+.logout-btn {
+  width:100%;
+  margin-top:15px;
+  color:var(--danger);
+  background:#dc626214;
+  border:0;
+  border-radius:9px;
+  padding:11px 15px;
+  text-align:left;
+  font-size:12px;
+  font-weight:700;
+}
+.main {
+  min-width:0;
+  padding:28px clamp(18px,4vw,48px);
+}
 .topbar {
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;margin-bottom:30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:30px;
 }
 .topbar h1 {
   font-family:Manrope,sans-serif;
-  font-size:clamp(22px,3vw,30px);margin:0;letter-spacing:-1px;
+  font-size:clamp(22px,3vw,30px);
+  margin:0;
+  letter-spacing:-1px;
 }
 .topbar p {color:var(--muted);margin:7px 0 0;font-size:12px}
 .top-actions {display:flex;gap:9px;align-items:center}
 .icon-btn {
-  width:40px;height:40px;border:1px solid var(--line);
-  border-radius:11px;color:var(--text);background:var(--surface);
-  display:grid;place-items:center;
+  width:40px;
+  height:40px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  color:var(--text);
+  background:var(--surface);
+  display:grid;
+  place-items:center;
 }
 .welcome {
-  padding:27px;border-radius:19px;
+  padding:27px;
+  border-radius:19px;
   background:linear-gradient(115deg,#102e62,#246bdb);
-  color:white;margin-bottom:25px;
+  color:white;
+  margin-bottom:25px;
 }
-.welcome h2 {font-family:Manrope,sans-serif;font-size:24px;margin:0 0 9px}
-.welcome p {color:#dbe8ff;font-size:13px;margin:0;line-height:1.7}
+.welcome h2 {
+  font-family:Manrope,sans-serif;
+  font-size:24px;
+  margin:0 0 9px;
+}
+.welcome p {
+  color:#dbe8ff;
+  font-size:13px;
+  margin:0;
+  line-height:1.7;
+}
 .welcome-tag {
-  display:inline-block;margin-top:17px;padding:7px 11px;
-  border-radius:20px;background:#ffffff20;font-size:10px;
+  display:inline-block;
+  margin-top:17px;
+  padding:7px 11px;
+  border-radius:20px;
+  background:#ffffff20;
+  font-size:10px;
 }
 .section {margin-top:30px;scroll-margin-top:20px}
-.section-title {font-family:Manrope,sans-serif;font-size:17px;margin:0 0 15px}
+.section-title {
+  font-family:Manrope,sans-serif;
+  font-size:17px;
+  margin:0 0 15px;
+}
 .stats {
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
 }
 .stat-card,.content-card {
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:15px;padding:20px;box-shadow:var(--shadow);min-width:0;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:20px;
+  box-shadow:var(--shadow);
+  min-width:0;
 }
 .stat-card span {color:var(--muted);font-size:11px}
-.stat-card strong {display:block;font-family:Manrope,sans-serif;font-size:25px;margin-top:12px}
+.stat-card strong {
+  display:block;
+  font-family:Manrope,sans-serif;
+  font-size:25px;
+  margin-top:12px;
+}
 .content-card h3 {margin:0 0 12px;font-size:14px}
-.content-card p {color:var(--muted);font-size:12px;line-height:1.7}
+.content-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
 .content-grid {
-  display:grid;grid-template-columns:1.3fr 1fr;gap:15px;
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:15px;
 }
 .profile-details {display:grid;gap:13px}
 .detail {
-  display:flex;justify-content:space-between;gap:12px;
-  font-size:12px;border-bottom:1px solid var(--line);padding-bottom:10px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:12px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:10px;
 }
 .detail span {color:var(--muted)}
 .detail strong {text-align:right;overflow-wrap:anywhere}
 .status {color:var(--success)}
 .primary-btn,.secondary-btn {
-  border:0;border-radius:9px;padding:11px 15px;
-  font-size:12px;font-weight:700;
+  border:0;
+  border-radius:9px;
+  padding:11px 15px;
+  font-size:12px;
+  font-weight:700;
 }
 .primary-btn {background:var(--blue);color:white}
 .secondary-btn {background:var(--surface2);color:var(--text)}
 .item-list {display:grid;gap:12px}
 .data-item {
-  border:1px solid var(--line);background:var(--surface);
-  border-radius:12px;padding:15px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  border-radius:12px;
+  padding:15px;
 }
 .data-item h4 {margin:0 0 7px;font-size:13px}
-.data-item p {margin:0;color:var(--muted);font-size:12px;line-height:1.6}
-.data-item small {color:var(--muted);font-size:10px;display:block;margin-top:9px}
+.data-item p {
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+.data-item small {
+  color:var(--muted);
+  font-size:10px;
+  display:block;
+  margin-top:9px;
+}
 .empty {
-  border:1px dashed var(--line);border-radius:12px;
-  padding:22px;text-align:center;color:var(--muted);font-size:12px;
+  border:1px dashed var(--line);
+  border-radius:12px;
+  padding:22px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
 }
 .notice {color:var(--muted);font-size:11px;line-height:1.6}
 #loading {padding:70px 15px;text-align:center;color:var(--muted)}
 #dashboardContent {display:none}
 #toast {
-  position:fixed;bottom:20px;right:20px;z-index:50;
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:50;
   max-width:min(380px,calc(100% - 40px));
-  padding:13px 17px;border-radius:10px;
-  background:#17243a;color:white;font-size:12px;
-  box-shadow:var(--shadow);display:none;
+  padding:13px 17px;
+  border-radius:10px;
+  background:#17243a;
+  color:white;
+  font-size:12px;
+  box-shadow:var(--shadow);
+  display:none;
 }
 .modal {
-  position:fixed;inset:0;z-index:30;background:#071326a8;
-  display:none;place-items:center;padding:18px;
+  position:fixed;
+  inset:0;
+  z-index:30;
+  background:#071326a8;
+  display:none;
+  place-items:center;
+  padding:18px;
 }
 .modal.open {display:grid}
 .modal-card {
-  width:min(500px,100%);max-height:90vh;overflow:auto;
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:18px;padding:23px;
+  width:min(500px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:23px;
 }
 .modal-card h2 {font-size:19px;margin:0 0 18px}
 .modal-field {display:block;margin:13px 0}
-.modal-field span {display:block;font-size:11px;font-weight:700;margin-bottom:7px}
+.modal-field span {
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:7px;
+}
 .modal-field input,.modal-field textarea,.modal-field select {
-  width:100%;padding:12px;border:1px solid var(--line);
-  border-radius:9px;background:var(--bg);color:var(--text);outline:none;
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--bg);
+  color:var(--text);
+  outline:none;
 }
 .modal-field textarea {min-height:90px;resize:vertical}
-.modal-actions {display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.modal-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
+  margin-top:18px;
+}
 
 /* CHAT */
 .chat-layout {
-  display:grid;grid-template-columns:260px minmax(0,1fr);
-  gap:15px;min-height:480px;
+  display:grid;
+  grid-template-columns:260px minmax(0,1fr);
+  gap:15px;
+  min-height:480px;
 }
 .chat-users,.chat-window {
-  min-width:0;background:var(--surface);
-  border:1px solid var(--line);border-radius:15px;overflow:hidden;
+  min-width:0;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:15px;
+  overflow:hidden;
 }
 .chat-users {padding:15px}
 .chat-users h3 {margin:0 0 12px;font-size:14px}
 .chat-users input,.chat-form input {
-  width:100%;min-width:0;padding:11px;
-  border:1px solid var(--line);border-radius:9px;
-  background:var(--bg);color:var(--text);outline:none;
+  width:100%;
+  min-width:0;
+  padding:11px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--bg);
+  color:var(--text);
+  outline:none;
 }
-.chat-users-list {display:grid;gap:7px;margin-top:12px;max-height:370px;overflow-y:auto}
+.chat-users-list {
+  display:grid;
+  gap:7px;
+  margin-top:12px;
+  max-height:370px;
+  overflow-y:auto;
+}
 .chat-user {
-  width:100%;border:1px solid transparent;border-radius:9px;
-  padding:11px;background:var(--surface2);color:var(--text);text-align:left;
+  width:100%;
+  border:1px solid transparent;
+  border-radius:9px;
+  padding:11px;
+  background:var(--surface2);
+  color:var(--text);
+  text-align:left;
 }
 .chat-user.active {border-color:var(--blue)}
-.chat-user strong,.chat-user small {display:block;overflow-wrap:anywhere}
+.chat-user strong,.chat-user small {
+  display:block;
+  overflow-wrap:anywhere;
+}
 .chat-user strong {font-size:12px}
-.chat-user small {color:var(--muted);font-size:10px;margin-top:5px}
-.chat-window {display:flex;flex-direction:column;min-height:480px}
+.chat-user small {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
+.chat-window {
+  display:flex;
+  flex-direction:column;
+  min-height:480px;
+}
 .chat-header {
-  padding:15px;border-bottom:1px solid var(--line);
-  display:flex;justify-content:space-between;align-items:center;
+  padding:15px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
 .chat-header strong,.chat-header small {display:block}
 .chat-header strong {font-size:13px}
-.chat-header small {color:var(--muted);font-size:10px;margin-top:5px}
+.chat-header small {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
 .chat-messages {
-  flex:1;min-height:300px;max-height:430px;overflow-y:auto;
-  padding:15px;display:flex;flex-direction:column;gap:10px;
+  flex:1;
+  min-height:300px;
+  max-height:430px;
+  overflow-y:auto;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
 }
 .chat-bubble {
-  max-width:80%;padding:10px 13px;border-radius:12px;
-  background:var(--surface2);align-self:flex-start;overflow-wrap:anywhere;
+  max-width:80%;
+  padding:10px 13px;
+  border-radius:12px;
+  background:var(--surface2);
+  align-self:flex-start;
+  overflow-wrap:anywhere;
 }
-.chat-bubble.mine {background:var(--blue);color:white;align-self:flex-end}
-.chat-bubble p {margin:0;font-size:12px;line-height:1.6;color:inherit;white-space:pre-wrap}
-.chat-bubble small {display:block;margin-top:6px;font-size:9px;opacity:.75;text-align:right}
+.chat-bubble.mine {
+  background:var(--blue);
+  color:white;
+  align-self:flex-end;
+}
+.chat-bubble p {
+  margin:0;
+  font-size:12px;
+  line-height:1.6;
+  color:inherit;
+  white-space:pre-wrap;
+}
+.chat-bubble small {
+  display:block;
+  margin-top:6px;
+  font-size:9px;
+  opacity:.75;
+  text-align:right;
+}
 .chat-form {
-  display:flex;gap:9px;padding:12px;border-top:1px solid var(--line);
+  display:flex;
+  gap:9px;
+  padding:12px;
+  border-top:1px solid var(--line);
 }
 .chat-form .primary-btn {flex-shrink:0}
 .unread-dot {
-  display:inline-block;width:7px;height:7px;border-radius:50%;
-  background:var(--blue);margin-left:5px;
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--blue);
+  margin-left:5px;
 }
 @media(max-width:850px) {
   .layout {grid-template-columns:1fr}
-  .sidebar {border-right:0;border-bottom:1px solid var(--line);padding:13px 16px}
+  .sidebar {
+    border-right:0;
+    border-bottom:1px solid var(--line);
+    padding:13px 16px;
+  }
   .brand {margin:0 0 12px}
   .nav {display:flex;overflow-x:auto}
   .nav a {white-space:nowrap;padding:10px}
@@ -505,6 +727,7 @@ a {color:inherit;text-decoration:none}
   let selectedPartner = null;
   let chatRefreshTimer = null;
   let messagesLoading = false;
+  let pendingMessagesLoad = false;
   let lastMessageId = null;
 
   function toast(message) {
@@ -519,7 +742,9 @@ a {color:inherit;text-decoration:none}
 
   function setText(selector, value) {
     const element = $(selector);
-    if (element) element.textContent = value || "—";
+    if (element) {
+      element.textContent = value || "—";
+    }
   }
 
   function showError(message) {
@@ -530,6 +755,7 @@ a {color:inherit;text-decoration:none}
   function setTheme(theme) {
     document.body.classList.toggle("dark", theme === "dark");
     $("#themeButton").textContent = theme === "dark" ? "☾" : "☼";
+
     try {
       localStorage.setItem("bridge-theme", theme);
     } catch (error) {
@@ -544,7 +770,9 @@ a {color:inherit;text-decoration:none}
   }
 
   $("#themeButton").addEventListener("click", () => {
-    setTheme(document.body.classList.contains("dark") ? "light" : "dark");
+    setTheme(
+      document.body.classList.contains("dark") ? "light" : "dark"
+    );
   });
 
   function showModal(selector) {
@@ -559,8 +787,13 @@ a {color:inherit;text-decoration:none}
     modal.setAttribute("aria-hidden", "true");
   }
 
-  $("#closeProfileModal").addEventListener("click", () => hideModal("#profileModal"));
-  $("#closeProjectModal").addEventListener("click", () => hideModal("#projectModal"));
+  $("#closeProfileModal").addEventListener("click", () =>
+    hideModal("#profileModal")
+  );
+
+  $("#closeProjectModal").addEventListener("click", () =>
+    hideModal("#projectModal")
+  );
 
   document.querySelectorAll(".modal").forEach(modal => {
     modal.addEventListener("click", event => {
@@ -588,9 +821,12 @@ a {color:inherit;text-decoration:none}
     setText("#profileUniversity", profile?.university);
     setText("#miniName", name);
 
-    const initials = name.split(/\s+/)
-      .filter(Boolean).slice(0, 2)
-      .map(part => part[0].toUpperCase()).join("");
+    const initials = name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(part => part[0].toUpperCase())
+      .join("");
 
     setText("#miniAvatar", initials || "B");
 
@@ -622,7 +858,10 @@ a {color:inherit;text-decoration:none}
 
       const { data: inserted, error: insertError } = await client
         .from("profiles")
-        .insert({ id: currentUser.id, full_name: name })
+        .insert({
+          id: currentUser.id,
+          full_name: name
+        })
         .select()
         .single();
 
@@ -658,7 +897,8 @@ a {color:inherit;text-decoration:none}
     if (!projects.length) {
       const empty = document.createElement("div");
       empty.className = "empty";
-      empty.textContent = "Hozircha loyihalaringiz yo‘q. Birinchi loyihangizni yarating.";
+      empty.textContent =
+        "Hozircha loyihalaringiz yo‘q. Birinchi loyihangizni yarating.";
       list.append(empty);
       return;
     }
@@ -671,7 +911,8 @@ a {color:inherit;text-decoration:none}
       title.textContent = project.title || "Nomsiz loyiha";
 
       const description = document.createElement("p");
-      description.textContent = project.description || "Tavsif kiritilmagan.";
+      description.textContent =
+        project.description || "Tavsif kiritilmagan.";
 
       const meta = document.createElement("small");
       meta.textContent =
@@ -692,17 +933,26 @@ a {color:inherit;text-decoration:none}
       .from("connection_requests")
       .select("sender_id,receiver_id")
       .eq("status", "accepted")
-      .or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`);
+      .or(
+        `sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`
+      );
 
     if (error) {
-      list.textContent = "Hamkorlarni yuklab bo‘lmadi: " + error.message;
+      list.textContent =
+        "Hamkorlarni yuklab bo‘lmadi: " + error.message;
       console.error("Partners:", error);
       return;
     }
 
-    const partnerIds = [...new Set((data || []).map(item =>
-      item.sender_id === currentUser.id ? item.receiver_id : item.sender_id
-    ))];
+    const partnerIds = [
+      ...new Set(
+        (data || []).map(item =>
+          item.sender_id === currentUser.id
+            ? item.receiver_id
+            : item.sender_id
+        )
+      )
+    ];
 
     setText("#partnerCount", String(partnerIds.length));
     list.replaceChildren();
@@ -710,7 +960,8 @@ a {color:inherit;text-decoration:none}
     if (!partnerIds.length) {
       const empty = document.createElement("div");
       empty.className = "empty";
-      empty.textContent = "Hozircha tasdiqlangan hamkorlaringiz yo‘q.";
+      empty.textContent =
+        "Hozircha tasdiqlangan hamkorlaringiz yo‘q.";
       list.append(empty);
       return;
     }
@@ -721,7 +972,8 @@ a {color:inherit;text-decoration:none}
       .in("id", partnerIds);
 
     if (profileError) {
-      list.textContent = "Hamkor profillarini yuklab bo‘lmadi: " + profileError.message;
+      list.textContent =
+        "Hamkor profillarini yuklab bo‘lmadi: " + profileError.message;
       console.error("Partner profiles:", profileError);
       return;
     }
@@ -743,6 +995,7 @@ a {color:inherit;text-decoration:none}
       chatButton.className = "secondary-btn";
       chatButton.style.marginTop = "12px";
       chatButton.textContent = "Xabar yozish";
+
       chatButton.addEventListener("click", async () => {
         await selectChatUser(profile);
         $("#messages").scrollIntoView({ behavior: "smooth" });
@@ -764,13 +1017,19 @@ a {color:inherit;text-decoration:none}
       .limit(30);
 
     if (error) {
-      list.textContent = "Bildirishnomalarni yuklab bo‘lmadi: " + error.message;
+      list.textContent =
+        "Bildirishnomalarni yuklab bo‘lmadi: " + error.message;
       console.error("Notifications:", error);
       return;
     }
 
     const notifications = data || [];
-    setText("#notificationCount", String(notifications.filter(item => !item.is_read).length));
+
+    setText(
+      "#notificationCount",
+      String(notifications.filter(item => !item.is_read).length)
+    );
+
     list.replaceChildren();
 
     if (!notifications.length) {
@@ -786,7 +1045,9 @@ a {color:inherit;text-decoration:none}
       card.className = "data-item";
 
       const title = document.createElement("h4");
-      title.textContent = item.title + (item.is_read ? "" : " · Yangi");
+      title.textContent =
+        (item.title || "Bildirishnoma") +
+        (item.is_read ? "" : " · Yangi");
 
       const body = document.createElement("p");
       body.textContent = item.body || "";
@@ -831,6 +1092,14 @@ a {color:inherit;text-decoration:none}
     });
   }
 
+  async function refreshDashboard() {
+    await Promise.all([
+      loadProjects(),
+      loadPartners(),
+      loadNotifications()
+    ]);
+  }
+
   // CHAT: foydalanuvchilarni yuklash
   async function loadChatUsers() {
     const list = $("#chatUsersList");
@@ -843,7 +1112,8 @@ a {color:inherit;text-decoration:none}
       .order("full_name", { ascending: true });
 
     if (error) {
-      list.textContent = "Foydalanuvchilarni yuklab bo‘lmadi: " + error.message;
+      list.textContent =
+        "Foydalanuvchilarni yuklab bo‘lmadi: " + error.message;
       console.error("Chat users:", error);
       return;
     }
@@ -855,7 +1125,8 @@ a {color:inherit;text-decoration:none}
     if (!users.length) {
       const empty = document.createElement("div");
       empty.className = "empty";
-      empty.textContent = "Hozircha boshqa foydalanuvchilar mavjud emas.";
+      empty.textContent =
+        "Hozircha boshqa foydalanuvchilar mavjud emas.";
       list.append(empty);
       return;
     }
@@ -876,7 +1147,10 @@ a {color:inherit;text-decoration:none}
 
       button.append(name, info);
 
-      button.addEventListener("click", () => selectChatUser(user));
+      button.addEventListener("click", () => {
+        selectChatUser(user);
+      });
+
       list.append(button);
     });
 
@@ -887,9 +1161,8 @@ a {color:inherit;text-decoration:none}
     const query = $("#userSearch").value.trim().toLowerCase();
 
     document.querySelectorAll(".chat-user").forEach(button => {
-      button.style.display = button.textContent.toLowerCase().includes(query)
-        ? ""
-        : "none";
+      button.style.display =
+        button.textContent.toLowerCase().includes(query) ? "" : "none";
     });
   }
 
@@ -900,10 +1173,17 @@ a {color:inherit;text-decoration:none}
     lastMessageId = null;
 
     document.querySelectorAll(".chat-user").forEach(button => {
-      button.classList.toggle("active", button.dataset.userId === user.id);
+      button.classList.toggle(
+        "active",
+        button.dataset.userId === user.id
+      );
     });
 
-    setText("#chatPartnerName", user.full_name || "BRIDGE UZ a'zosi");
+    setText(
+      "#chatPartnerName",
+      user.full_name || "BRIDGE UZ a'zosi"
+    );
+
     setText(
       "#chatPartnerInfo",
       [user.university, user.country].filter(Boolean).join(" · ") ||
@@ -915,14 +1195,24 @@ a {color:inherit;text-decoration:none}
     $("#chatMessages").textContent = "Xabarlar yuklanmoqda...";
 
     await loadMessages();
-    $("#messageInput").focus();
+
+    if (selectedPartner?.id === user.id) {
+      $("#messageInput").focus();
+    }
   }
 
   // CHAT: suhbat tarixini olish
   async function loadMessages() {
-    if (!selectedPartner || messagesLoading || !currentUser) return;
+    if (!selectedPartner || !currentUser) return;
 
+    if (messagesLoading) {
+      pendingMessagesLoad = true;
+      return;
+    }
+
+    const partnerId = selectedPartner.id;
     messagesLoading = true;
+
     const list = $("#chatMessages");
 
     try {
@@ -930,25 +1220,17 @@ a {color:inherit;text-decoration:none}
         .from("messages")
         .select("id,sender_id,receiver_id,content,is_read,created_at")
         .or(
-          `and(sender_id.eq.${currentUser.id},receiver_id.eq.${selectedPartner.id}),and(sender_id.eq.${selectedPartner.id},receiver_id.eq.${currentUser.id})`
+          `and(sender_id.eq.${currentUser.id},receiver_id.eq.${partnerId}),and(sender_id.eq.${partnerId},receiver_id.eq.${currentUser.id})`
         )
         .order("created_at", { ascending: false })
         .limit(100);
 
       if (error) throw error;
 
-      const messages = (data || []).reverse();
-      const newestId = messages.length
-        ? messages[messages.length - 1].id
-        : null;
+      // Boshqa suhbat tanlangan bo‘lsa, eski natijani ko‘rsatmaymiz.
+      if (!selectedPartner || selectedPartner.id !== partnerId) return;
 
-      // O'zgarish bo'lmasa DOMni qayta chizmaslik.
-      if (String(newestId) === String(lastMessageId) &&
-          !messages.some(message =>
-            message.receiver_id === currentUser.id && !message.is_read
-          )) {
-        return;
-      }
+      const messages = (data || []).reverse();
 
       const wasNearBottom =
         list.scrollHeight - list.scrollTop - list.clientHeight < 100;
@@ -958,7 +1240,8 @@ a {color:inherit;text-decoration:none}
       if (!messages.length) {
         const empty = document.createElement("div");
         empty.className = "empty";
-        empty.textContent = "Hali xabarlar yo‘q. Birinchi xabaringizni yuboring.";
+        empty.textContent =
+          "Hali xabarlar yo‘q. Birinchi xabaringizni yuboring.";
         list.append(empty);
       }
 
@@ -969,95 +1252,6 @@ a {color:inherit;text-decoration:none}
 
         const bubble = document.createElement("div");
         bubble.className = mine ? "chat-bubble mine" : "chat-bubble";
-
-        const text = document.createElement("p");
-        text.textContent = message.content;
-
-        const time = document.createElement("small");
-        const dateText = message.created_at
-          ? new Date(message.created_at).toLocaleString("uz-UZ")
-          : "";
-
-        time.textContent = dateText +
-          (mine ? (message.is_read ? " · O‘qildi" : " · Yuborildi") : "");
-
-        bubble.append(text, time);
-        list.append(bubble);
-
-        if (!mine &&
-            message.receiver_id === currentUser.id &&
-            !message.is_read) {
-          unreadIds.push(message.id);
-        }
-      });
-
-      lastMessageId = newestId;
-
-      if (wasNearBottom || !messages.length) {
-        list.scrollTop = list.scrollHeight;
-      }
-
-      if (unreadIds.length) {
-        const { error: readError } = await client
-          .from("messages")
-          .update({ is_read: true })
-          .in("id", unreadIds);
-
-        if (readError) {
-          console.error("Xabar o‘qilganini belgilash:", readError);
-        }
-      }
-
-    } catch (error) {
-      console.error("Messages:", error);
-      list.textContent = "Xabarlarni yuklashda xatolik: " + error.message;
-    } finally {
-      messagesLoading = false;
-    }
-  }
-
-  // CHAT: xabar yuborish
-  
-// CHAT: suhbat tarixini olish
-async function loadMessages() {
-  if (!selectedPartner || messagesLoading || !currentUser) return;
-
-  messagesLoading = true;
-  const list = $("#chatMessages");
-
-  try {
-    const { data, error } = await client
-      .from("messages")
-      .select("id,sender_id,receiver_id,content,is_read,created_at")
-      .or(
-        `and(sender_id.eq.${currentUser.id},receiver_id.eq.${selectedPartner.id}),and(sender_id.eq.${selectedPartner.id},receiver_id.eq.${currentUser.id})`
-      )
-      .order("created_at", { ascending: true })
-      .limit(100);
-
-    if (error) throw error;
-
-    const messages = data || [];
-
-    const wasNearBottom =
-      list.scrollHeight - list.scrollTop - list.clientHeight < 100;
-
-    list.replaceChildren();
-
-    if (messages.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent =
-        "Hali xabarlar yo‘q. Birinchi xabaringizni yuboring.";
-      list.append(empty);
-    } else {
-      messages.forEach(message => {
-        const mine = message.sender_id === currentUser.id;
-
-        const bubble = document.createElement("div");
-        bubble.className = mine
-          ? "chat-bubble mine"
-          : "chat-bubble";
 
         const text = document.createElement("p");
         text.textContent = message.content || "";
@@ -1076,55 +1270,123 @@ async function loadMessages() {
 
         bubble.append(text, time);
         list.append(bubble);
+
+        if (
+          !mine &&
+          message.receiver_id === currentUser.id &&
+          message.sender_id === partnerId &&
+          !message.is_read
+        ) {
+          unreadIds.push(message.id);
+        }
       });
-    }
 
-    if (wasNearBottom || messages.length === 0) {
-      list.scrollTop = list.scrollHeight;
-    }
+      lastMessageId = messages.length
+        ? messages[messages.length - 1].id
+        : null;
 
-    // Kiruvchi o‘qilmagan xabarlarni aniqlash
-    const unreadIds = messages
-      .filter(message =>
-        message.receiver_id === currentUser.id &&
-        message.sender_id === selectedPartner.id &&
-        !message.is_read
-      )
-      .map(message => message.id);
+      if (wasNearBottom || !messages.length) {
+        list.scrollTop = list.scrollHeight;
+      }
 
-    // O‘qilgan holatini bazada yangilash
-    if (unreadIds.length > 0) {
-      const { error: readError } = await client
-        .from("messages")
-        .update({ is_read: true })
-        .in("id", unreadIds);
+      if (unreadIds.length) {
+        const { error: readError } = await client
+          .from("messages")
+          .update({ is_read: true })
+          .in("id", unreadIds);
 
-      if (readError) {
-        console.error(
-          "Xabarni o‘qilgan deb belgilash:",
-          readError
-        );
+        if (readError) {
+          console.error(
+            "Xabar o‘qilganini belgilash:",
+            readError
+          );
+        }
+      }
+
+    } catch (error) {
+      console.error("Messages:", error);
+
+      if (selectedPartner?.id === partnerId) {
+        list.textContent =
+          "Xabarlarni yuklashda xatolik: " + error.message;
+      }
+    } finally {
+      messagesLoading = false;
+
+      // Suhbat almashgan yoki yuklash vaqtida yangilanish so‘ralgan bo‘lsa,
+      // yangi tanlangan suhbatni ham yuklaymiz.
+      const shouldReload = pendingMessagesLoad ||
+        (selectedPartner && selectedPartner.id !== partnerId);
+
+      pendingMessagesLoad = false;
+
+      if (shouldReload && selectedPartner) {
+        loadMessages();
       }
     }
-
-    lastMessageId = messages.length
-      ? messages[messages.length - 1].id
-      : null;
-
-  } catch (error) {
-    console.error("Messages:", error);
-
-    list.textContent =
-      "Xabarlarni yuklashda xatolik: " + error.message;
-
-  } finally {
-    messagesLoading = false;
   }
-}
 
+  // CHAT: xabar yuborish
+  $("#messageForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!currentUser || !selectedPartner) {
+      toast("Avval suhbatdoshni tanlang.");
+      return;
+    }
+
+    const input = $("#messageInput");
+    const button = $("#sendMessageButton");
+    const messageText = input.value.trim();
+
+    if (!messageText) {
+      toast("Xabar matnini kiriting.");
+      return;
+    }
+
+    const receiverId = selectedPartner.id;
+
+    button.disabled = true;
+    input.disabled = true;
+    button.textContent = "Yuborilmoqda...";
+
+    try {
+      const { error } = await client
+        .from("messages")
+        .insert({
+          sender_id: currentUser.id,
+          receiver_id: receiverId,
+          content: messageText
+        });
+
+      if (error) throw error;
+
+      input.value = "";
+
+      toast("Xabar yuborildi.");
+
+      if (selectedPartner?.id === receiverId) {
+        await loadMessages();
+      }
+
+    } catch (error) {
+      console.error("Send message:", error);
+      toast("Xabar yuborilmadi: " + error.message);
+    } finally {
+      button.disabled = !selectedPartner;
+      input.disabled = !selectedPartner;
+      button.textContent = "Yuborish";
+
+      if (selectedPartner?.id === receiverId) {
+        input.focus();
+      }
+    }
+  });
 
   // Profilni tahrirlash
-  $("#profileButton").addEventListener("click", () => showModal("#profileModal"));
+  $("#profileButton").addEventListener("click", () => {
+    showModal("#profileModal");
+  });
 
   $("#profileForm").addEventListener("submit", async event => {
     event.preventDefault();
@@ -1145,7 +1407,9 @@ async function loadMessages() {
 
     try {
       if (updates.full_name.length < 3) {
-        throw new Error("Ism va familiya kamida 3 ta belgidan iborat bo‘lsin.");
+        throw new Error(
+          "Ism va familiya kamida 3 ta belgidan iborat bo‘lsin."
+        );
       }
 
       const { data, error } = await client
@@ -1190,13 +1454,19 @@ async function loadMessages() {
         status: "open"
       };
 
-      if (!project.title) throw new Error("Loyiha nomini kiriting.");
+      if (!project.title) {
+        throw new Error("Loyiha nomini kiriting.");
+      }
 
-      const { error } = await client.from("projects").insert(project);
+      const { error } = await client
+        .from("projects")
+        .insert(project);
+
       if (error) throw error;
 
       hideModal("#projectModal");
       toast("Yangi loyiha yaratildi.");
+
       await loadProjects();
 
     } catch (error) {
@@ -1210,17 +1480,25 @@ async function loadMessages() {
   // Tizimdan chiqish
   $("#logoutButton").addEventListener("click", async () => {
     const button = $("#logoutButton");
+
     button.disabled = true;
     button.textContent = "Chiqilmoqda...";
 
-    if (chatRefreshTimer) clearInterval(chatRefreshTimer);
+    if (chatRefreshTimer) {
+      clearInterval(chatRefreshTimer);
+      chatRefreshTimer = null;
+    }
 
     try {
       const { error } = await client.auth.signOut();
+
       if (error) throw error;
+
       window.location.replace("auth.html");
+
     } catch (error) {
       toast(error.message || "Tizimdan chiqishda xatolik.");
+
       button.disabled = false;
       button.textContent = "↪ Tizimdan chiqish";
     }
@@ -1229,9 +1507,10 @@ async function loadMessages() {
   // Menyu faol holati
   document.querySelectorAll(".nav a").forEach(link => {
     link.addEventListener("click", () => {
-      document.querySelectorAll(".nav a").forEach(item =>
-        item.classList.remove("active")
-      );
+      document.querySelectorAll(".nav a").forEach(item => {
+        item.classList.remove("active");
+      });
+
       link.classList.add("active");
     });
   });
@@ -1239,12 +1518,15 @@ async function loadMessages() {
   // Dashboardni ishga tushirish
   async function initDashboard() {
     if (!client || !client.auth) {
-      showError("Supabase sozlanmagan. js/supabase-config.js faylini tekshiring.");
+      showError(
+        "Supabase sozlanmagan. js/supabase-config.js faylini tekshiring."
+      );
       return;
     }
 
     try {
       const { data, error } = await client.auth.getSession();
+
       if (error) throw error;
 
       if (!data.session) {
@@ -1262,7 +1544,10 @@ async function loadMessages() {
       await refreshDashboard();
       await loadChatUsers();
 
-      if (chatRefreshTimer) clearInterval(chatRefreshTimer);
+      // Yangi xabarlarni muntazam tekshirish.
+      if (chatRefreshTimer) {
+        clearInterval(chatRefreshTimer);
+      }
 
       chatRefreshTimer = setInterval(() => {
         if (selectedPartner && !document.hidden) {
@@ -1272,7 +1557,10 @@ async function loadMessages() {
 
     } catch (error) {
       console.error("Dashboard:", error);
-      showError("Dashboard yuklanmadi: " + error.message);
+
+      showError(
+        "Dashboard yuklanmadi: " + error.message
+      );
     }
   }
 
