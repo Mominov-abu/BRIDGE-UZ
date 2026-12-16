@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1736">
+  <meta name="description" content="BRIDGE UZ shaxsiy boshqaruv paneli">
+  <title>BRIDGE UZ — Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface2: #eef2f8;
+      --text: #17243a;
+      --muted: #718096;
+      --line: #e3e9f2;
+      --blue: #246bdb;
+      --blue2: #164ca7;
+      --shadow: 0 12px 35px #17243a0b;
+    }
+
+    body.dark {
+      --bg: #0b1220;
+      --surface: #121e30;
+      --surface2: #1a2a41;
+      --text: #edf3ff;
+      --muted: #a1b0c5;
+      --line: #263750;
+      --blue: #70a8ff;
+      --blue2: #3679e5;
+      --shadow: 0 12px 35px #00000025;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      transition: background .2s, color .2s;
+    }
+
+    button, a {
+      font: inherit;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 255px 1fr;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      padding: 25px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: Manrope, sans-serif;
+      font-weight: 800;
+      font-size: 21px;
+      margin: 5px 8px 38px;
+    }
+
+    .brand span {
+      color: var(--blue);
+    }
+
+    .brand-icon {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--blue);
+      color: white;
+    }
+
+    .nav-label {
+      margin: 0 10px 12px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+    }
+
+    .nav {
+      display: grid;
+      gap: 7px;
+    }
+
+    .nav a {
+      padding: 13px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .nav a.active,
+    .nav a:hover {
+      color: var(--blue);
+      background: var(--surface2);
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      padding-top: 25px;
+    }
+
+    .profile-mini {
+      border-top: 1px solid var(--line);
+      padding: 20px 5px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #246bdb, #70a8ff);
+      color: white;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .profile-mini div:last-child {
+      min-width: 0;
+    }
+
+    .profile-mini strong,
+    .profile-mini small {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .profile-mini strong {
+      font-size: 12px;
+    }
+
+    .profile-mini small {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 4px;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 28px clamp(18px, 4vw, 48px);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    .topbar h1 {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(22px, 3vw, 30px);
+      margin: 0;
+      letter-spacing: -1px;
+    }
+
+    .topbar p {
+      color: var(--muted);
+      margin: 7px 0 0;
+      font-size: 12px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--text);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .welcome {
+      padding: 27px;
+      border-radius: 19px;
+      background: linear-gradient(115deg, #102e62, #246bdb);
+      color: white;
+      margin-bottom: 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome h2 {
+      font-family: Manrope, sans-serif;
+      font-size: 24px;
+      margin: 0 0 9px;
+    }
+
+    .welcome p {
+      color: #dbe8ff;
+      font-size: 13px;
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .welcome-tag {
+      display: inline-block;
+      margin-top: 17px;
+      padding: 7px 11px;
+      border-radius: 20px;
+      background: #ffffff20;
+      font-size: 10px;
+    }
+
+    .section-title {
+      font-family: Manrope, sans-serif;
+      font-size: 17px;
+      margin: 28px 0 15px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .stat-card,
+    .content-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-family: Manrope, sans-serif;
+      font-size: 25px;
+      margin-top: 12px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 15px;
+    }
+
+    .content-card h3 {
+      margin: 0 0 12px;
+      font-size: 14px;
+    }
+
+    .content-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .profile-details {
+      display: grid;
+      gap: 13px;
+    }
+
+    .detail {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+
+    .detail span {
+      color: var(--muted);
+    }
+
+    .status {
+      color: #15966f;
+      font-weight: 700;
+    }
+
+    .primary-btn,
+    .logout-btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 15px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .primary-btn {
+      background: var(--blue);
+      color: white;
+    }
+
+    .logout-btn {
+      width: 100%;
+      margin-top: 15px;
+      color: #dc6262;
+      background: #dc626214;
+      text-align: left;
+    }
+
+    .notice {
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    #loading {
+      padding: 70px 15px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    #dashboardContent {
+      display: none;
+    }
+
+    @media(max-width: 850px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 13px 16px;
+      }
+
+      .brand {
+        margin: 0 0 12px;
+      }
+
+      .nav {
+        display: flex;
+        overflow-x: auto;
+      }
+
+      .nav a {
+        white-space: nowrap;
+        padding: 10px;
+      }
+
+      .nav-label,
+      .sidebar-bottom {
+        display: none;
+      }
+
+      .main {
+        padding-top: 22px;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome {
+        padding: 21px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">B</span>
+        BRIDGE <span>UZ</span>
+      </a>
+
+      <p class="nav-label">ASOSIY MENYU</p>
+
+      <nav class="nav">
+        <a href="#overview" class="active">▦ Umumiy ko‘rinish</a>
+        <a href="#profile">♙ Mening profilim</a>
+        <a href="#projects">▤ Loyihalarim</a>
+        <a href="#partners">◎ Hamkorlar</a>
+        <a href="#messages">✉ Xabarlar</a>
+        <a href="#notifications">♧ Bildirishnomalar</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="profile-mini">
+          <div class="avatar" id="miniAvatar">B</div>
+          <div>
+            <strong id="miniName">Foydalanuvchi</strong>
+            <small>BRIDGE UZ member</small>
+          </div>
+        </div>
+        <button class="logout-btn" id="logoutButton">↪ Tizimdan chiqish</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="loading">Dashboard yuklanmoqda...</div>
+
+      <div id="dashboardContent">
+        <header class="topbar" id="overview">
+          <div>
+            <h1>Dashboard</h1>
+            <p>BRIDGE UZ shaxsiy boshqaruv panelingiz.</p>
+          </div>
+
+          <div class="top-actions">
+            <button class="icon-btn" id="themeButton" title="Mavzuni almashtirish">☼</button>
+            <a href="index.html" class="icon-btn" style="display:grid;place-items:center">⌂</a>
+          </div>
+        </header>
+
+        <section class="welcome">
+          <h2>Assalomu alaykum, <span id="welcomeName">Foydalanuvchi</span>!</h2>
+          <p>Xalqaro hamkorlik sari navbatdagi qadamingizni boshlang.</p>
+          <span class="welcome-tag">✦ BRIDGE UZ GLOBAL COMMUNITY</span>
+        </section>
+
+        <h2 class="section-title">Faoliyatingiz</h2>
+
+        <section class="stats">
+          <article class="stat-card">
+            <span>Mening loyihalarim</span>
+            <strong>0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Hamkorlarim</span>
+            <strong>0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Yangi xabarlar</span>
+            <strong>0</strong>
+          </article>
+        </section>
+
+        <h2 class="section-title">Shaxsiy ma’lumotlar</h2>
+
+        <section class="content-grid">
+          <article class="content-card" id="profile">
+            <h3>Mening profilim</h3>
+            <div class="profile-details">
+              <div class="detail">
+                <span>Ism</span>
+                <strong id="profileName">—</strong>
+              </div>
+              <div class="detail">
+                <span>Email</span>
+                <strong id="profileEmail">—</strong>
+              </div>
+              <div class="detail">
+                <span>Hisob holati</span>
+                <strong class="status">Faol</strong>
+              </div>
+              <div class="detail">
+                <span>A’zo bo‘lgan sana</span>
+                <strong id="createdDate">—</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="content-card">
+            <h3>Keyingi qadam</h3>
+            <p>
+              Profilingizni to‘ldiring va o‘zingizga mos xalqaro
+              hamkorlarni topishga tayyorlaning.
+            </p>
+            <button class="primary-btn" id="profileButton">
+              Profil ma’lumotlari
+            </button>
+            <p class="notice">
+              Loyihalar, xabarlar va hamkorlik funksiyalari keyingi
+              ishlab chiqish bosqichida ulanadi.
+            </p>
+          </article>
+        </section>
+
+        <div id="projects"></div>
+        <div id="partners"></div>
+        <div id="messages"></div>
+        <div id="notifications"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const client = window.bridgeSupabase;
+
+      const loading = document.getElementById("loading");
+      const content = document.getElementById("dashboardContent");
+
+      if (localStorage.getItem("bridge-theme") === "dark") {
+        document.body.classList.add("dark");
+      }
+
+      document.getElementById("themeButton").textContent =
+        document.body.classList.contains("dark") ? "☾" : "☼";
+
+      document.getElementById("themeButton").addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+
+        const theme = document.body.classList.contains("dark")
+          ? "dark"
+          : "light";
+
+        localStorage.setItem("bridge-theme", theme);
+
+        document.getElementById("themeButton").textContent =
+          theme === "dark" ? "☾" : "☼";
+      });
+
+      function showError(text) {
+        loading.textContent = text;
+      }
+
+      async function initDashboard() {
+        if (!client) {
+          showError("Supabase sozlanmagan. Sozlamalarni tekshiring.");
+          return;
+        }
+
+        try {
+          const { data, error } = await client.auth.getSession();
+
+          if (error) throw error;
+
+          const session = data.session;
+
+          if (!session) {
+            window.location.replace("auth.html");
+            return;
+          }
+
+          const user = session.user;
+
+          let profile = null;
+
+          // Profil jadvalidan ma'lumot olish.
+          const { data: profileData, error: profileError } = await client
+            .from("profiles")
+            .select("*")
+            .eq("id", user.id)
+            .maybeSingle();
+
+          if (profileError) {
+            console.warn("Profilni olishda xatolik:", profileError.message);
+          } else {
+            profile = profileData;
+          }
+
+          const name =
+            profile?.full_name ||
+            user.user_metadata?.full_name ||
+            user.email?.split("@")[0] ||
+            "Foydalanuvchi";
+
+          document.getElementById("welcomeName").textContent = name;
+          document.getElementById("profileName").textContent = name;
+          document.getElementById("profileEmail").textContent =
+            user.email || "—";
+
+          document.getElementById("miniName").textContent = name;
+
+          const initials = name
+            .split(" ")
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(part => part[0].toUpperCase())
+            .join("");
+
+          document.getElementById("miniAvatar").textContent =
+            initials || "B";
+
+          const created = user.created_at
+            ? new Date(user.created_at).toLocaleDateString("uz-UZ")
+            : "—";
+
+          document.getElementById("createdDate").textContent = created;
+
+          loading.style.display = "none";
+          content.style.display = "block";
+
+        } catch (error) {
+          console.error(error);
+          showError(error.message || "Dashboard yuklanmadi.");
+        }
+      }
+
+      document.getElementById("logoutButton").addEventListener(
+        "click",
+        async () => {
+          const button = document.getElementById("logoutButton");
+          button.disabled = true;
+          button.textContent = "Chiqilmoqda...";
+
+          try {
+            const { error } = await client.auth.signOut();
+
+            if (error) throw error;
+
+            window.location.replace("auth.html");
+          } catch (error) {
+            alert(error.message || "Tizimdan chiqishda xatolik.");
+            button.disabled = false;
+            button.textContent = "↪ Tizimdan chiqish";
+          }
+        }
+      );
+
+      document.getElementById("profileButton").addEventListener("click", () => {
+        alert("Profilni tahrirlash funksiyasini keyingi bosqichda ulaymiz.");
+      });
+
+      initDashboard();
+    })();
+  </script>
+</body>
+</html>
