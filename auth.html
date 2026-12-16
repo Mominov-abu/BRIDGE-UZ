@@ -1,46 +1,334 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1736">
-<title>BRIDGE UZ — Account</title>
-<link rel="stylesheet" href="css/style.css">
-<style>
-.auth-wrap{min-height:calc(100vh - 82px);display:grid;place-items:center;padding:45px 18px}
-.auth-card{width:min(460px,100%);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow)}
-.auth-card h1{font-size:30px;letter-spacing:-1.4px;margin:20px 0 8px}.auth-card>p{color:var(--muted);font-size:12px;line-height:1.7}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--surface-2);padding:4px;border-radius:11px;margin:22px 0}
-.auth-tabs button{border:0;background:transparent;color:var(--muted);padding:11px;border-radius:8px;font-weight:700;font-size:11px;cursor:pointer}
-.auth-tabs button.active{background:var(--surface);color:var(--text);box-shadow:0 2px 8px #0000000d}
-.field{display:block;margin:14px 0}.field span{display:block;font-size:10px;font-weight:700;margin-bottom:7px}.field input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);outline:none;font:inherit;font-size:12px}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769d21a}
-.auth-submit{width:100%;margin-top:10px}.auth-message{min-height:20px;margin:14px 0 0!important;font-size:11px!important}.auth-back{display:block;text-align:center;margin-top:20px;color:var(--blue);font-size:11px;font-weight:700}.auth-hint{font-size:9px!important;color:var(--muted);margin-top:17px}
-body.dark .auth-tabs button.active{background:#203452}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1736">
+  <meta name="description" content="BRIDGE UZ xalqaro hamjamiyatiga qo‘shiling.">
+  <title>BRIDGE UZ — Account</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .auth-wrap {
+      min-height: calc(100vh - 82px);
+      display: grid;
+      place-items: center;
+      padding: 45px 18px;
+    }
+
+    .auth-card {
+      width: min(460px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .auth-card h1 {
+      font-size: 30px;
+      letter-spacing: -1.4px;
+      margin: 20px 0 8px;
+    }
+
+    .auth-card > p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 11px;
+      margin: 22px 0;
+    }
+
+    .auth-tabs button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .auth-tabs button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px #0000000d;
+    }
+
+    .auth-tabs button:disabled,
+    .auth-submit:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .field {
+      display: block;
+      margin: 14px 0;
+    }
+
+    .field span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      font: inherit;
+      font-size: 12px;
+    }
+
+    .field input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px #1769d21a;
+    }
+
+    .auth-submit {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .auth-message {
+      min-height: 20px;
+      margin: 14px 0 0 !important;
+      font-size: 11px !important;
+    }
+
+    .auth-back {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .auth-hint {
+      font-size: 9px !important;
+      color: var(--muted);
+      margin-top: 17px;
+    }
+
+    .text-link {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    body.dark .auth-tabs button.active {
+      background: #203452;
+    }
+
+    @media (max-width: 480px) {
+      .auth-card {
+        padding: 24px 19px;
+      }
+
+      .auth-card h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header class="site-header">
-<a class="brand" href="index.html"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">BRIDGE<span>UZ</span><small>CONNECTING NATIONS</small></span></a>
-<div class="header-actions"><button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☼</button><label class="language-picker"><select id="languageSelect"><option value="uz">UZ</option><option value="en">EN</option><option value="ru">RU</option></select></label></div>
-</header>
-<main class="auth-wrap"><section class="auth-card">
-<div class="eyebrow"><span class="eyebrow-line"></span>GLOBAL COMMUNITY</div>
-<h1 id="formTitle">BRIDGE UZ'ga xush kelibsiz</h1>
-<p id="formSubtitle">Xalqaro hamjamiyatga qo‘shiling va yangi imkoniyatlarni kashf eting.</p>
-<div class="auth-tabs"><button id="loginTab" class="active" type="button">Kirish</button><button id="signupTab" type="button">Ro‘yxatdan o‘tish</button></div>
-<form id="authForm">
-<label class="field" id="nameField" hidden><span>Ism va familiya</span><input id="fullName" type="text" autocomplete="name" placeholder="Ismingiz"></label>
-<label class="field"><span>Email</span><input id="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
-<label class="field"><span>Parol</span><input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="Kamida 8 ta belgi"></label>
-<button class="button button-primary auth-submit" id="submitButton" type="submit">Kirish ↗</button>
-</form>
-<button class="text-link" id="resetPassword" type="button" style="margin-top:15px;background:none;border:0;cursor:pointer">Parolni unutdingizmi?</button>
-<p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
-<a class="auth-back" href="index.html">← Bosh sahifaga qaytish</a>
-<p class="auth-hint">Eslatma: Gmail hisobingizdan kirishni tasdiqlashni unutmang !</p>
-</section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-config.js"></script><script src="js/auth.js"></script>
-<script>
-const theme=document.getElementById('themeToggle');if(localStorage.getItem('bridge-theme')==='dark')document.body.classList.add('dark');theme.textContent=document.body.classList.contains('dark')?'☾':'☼';theme.onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('bridge-theme',document.body.classList.contains('dark')?'dark':'light');theme.textContent=document.body.classList.contains('dark')?'☾':'☼'};
-</script>
-</body></html>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <span></span><span></span><span></span>
+      </span>
+      <span class="brand-name">
+        BRIDGE<span>UZ</span>
+        <small>CONNECTING NATIONS</small>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        type="button"
+        aria-label="Mavzuni almashtirish"
+      >☼</button>
+
+      <label class="language-picker">
+        <select id="languageSelect" aria-label="Tilni tanlash">
+          <option value="uz">UZ</option>
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <section class="auth-card">
+
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span>
+        GLOBAL COMMUNITY
+      </div>
+
+      <h1 id="formTitle">Xush kelibsiz!</h1>
+
+      <p id="formSubtitle">
+        Hisobingizga kiring va xalqaro hamjamiyatni davom ettiring.
+      </p>
+
+      <div class="auth-tabs">
+        <button
+          id="loginTab"
+          class="active"
+          type="button"
+        >Kirish</button>
+
+        <button
+          id="signupTab"
+          type="button"
+        >Ro‘yxatdan o‘tish</button>
+      </div>
+
+      <form id="authForm" novalidate>
+
+        <label class="field" id="nameField" hidden>
+          <span>Ism va familiya</span>
+          <input
+            id="fullName"
+            type="text"
+            autocomplete="name"
+            placeholder="Ismingiz va familiyangiz"
+            minlength="3"
+          >
+        </label>
+
+        <label class="field" id="emailField">
+          <span>Email</span>
+          <input
+            id="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="name@example.com"
+          >
+        </label>
+
+        <label class="field">
+          <span>Parol</span>
+          <input
+            id="password"
+            type="password"
+            required
+            minlength="8"
+            autocomplete="current-password"
+            placeholder="Kamida 8 ta belgi"
+          >
+        </label>
+
+        <button
+          class="button button-primary auth-submit"
+          id="submitButton"
+          type="submit"
+        >Kirish ↗</button>
+
+      </form>
+
+      <button
+        class="text-link"
+        id="resetPassword"
+        type="button"
+        style="margin-top:15px;background:none;border:0;cursor:pointer"
+      >Parolni unutdingizmi?</button>
+
+      <p
+        class="auth-message"
+        id="authMessage"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <a class="auth-back" href="index.html">
+        ← Bosh sahifaga qaytish
+      </a>
+
+      <p class="auth-hint">
+        Eslatma: Emailingizga yuborilgan tasdiqlash havolasini ochishni unutmang.
+      </p>
+
+    </section>
+  </main>
+
+  <!-- Supabase kutubxonasi -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Supabase sozlamalari -->
+  <script src="js/supabase-config.js"></script>
+
+  <!-- Login va ro‘yxatdan o‘tish -->
+  <script src="js/auth.js"></script>
+
+  <!-- Theme -->
+  <script>
+    (() => {
+      "use strict";
+
+      const themeButton = document.getElementById("themeToggle");
+
+      if (!themeButton) return;
+
+      let savedTheme = "light";
+
+      try {
+        savedTheme = localStorage.getItem("bridge-theme") || "light";
+      } catch (error) {
+        console.warn("Theme sozlamasini o‘qib bo‘lmadi.");
+      }
+
+      function applyTheme(theme) {
+        const dark = theme === "dark";
+
+        document.body.classList.toggle("dark", dark);
+        themeButton.textContent = dark ? "☾" : "☼";
+        themeButton.setAttribute(
+          "aria-label",
+          dark ? "Yorug‘ mavzu" : "Qorong‘i mavzu"
+        );
+      }
+
+      applyTheme(savedTheme);
+
+      themeButton.addEventListener("click", () => {
+        const nextTheme = document.body.classList.contains("dark")
+          ? "light"
+          : "dark";
+
+        applyTheme(nextTheme);
+
+        try {
+          localStorage.setItem("bridge-theme", nextTheme);
+        } catch (error) {
+          console.warn("Theme sozlamasini saqlab bo‘lmadi.");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

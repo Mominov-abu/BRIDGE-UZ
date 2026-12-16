@@ -14,410 +14,354 @@
 
   <style>
     :root {
-      --bg: #f4f6fb;
-      --surface: #ffffff;
-      --surface2: #eef2f8;
-      --text: #17243a;
-      --muted: #718096;
-      --line: #e3e9f2;
-      --blue: #246bdb;
-      --blue2: #164ca7;
-      --shadow: 0 12px 35px #17243a0b;
+      --bg:#f4f6fb;
+      --surface:#fff;
+      --surface2:#eef2f8;
+      --text:#17243a;
+      --muted:#718096;
+      --line:#e3e9f2;
+      --blue:#246bdb;
+      --danger:#dc6262;
+      --shadow:0 12px 35px #17243a0b;
     }
 
     body.dark {
-      --bg: #0b1220;
-      --surface: #121e30;
-      --surface2: #1a2a41;
-      --text: #edf3ff;
-      --muted: #a1b0c5;
-      --line: #263750;
-      --blue: #70a8ff;
-      --blue2: #3679e5;
-      --shadow: 0 12px 35px #00000025;
+      --bg:#0b1220;
+      --surface:#121e30;
+      --surface2:#1a2a41;
+      --text:#edf3ff;
+      --muted:#a1b0c5;
+      --line:#263750;
+      --blue:#70a8ff;
+      --shadow:0 12px 35px #00000025;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing:border-box; }
 
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "DM Sans", sans-serif;
-      transition: background .2s, color .2s;
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:"DM Sans",sans-serif;
+      transition:background .2s,color .2s;
     }
 
-    button, a {
-      font: inherit;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+    button,input,textarea,select { font:inherit; }
+    button { cursor:pointer; }
+    a { color:inherit;text-decoration:none; }
 
     .layout {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 255px 1fr;
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:255px 1fr;
     }
 
     .sidebar {
-      background: var(--surface);
-      border-right: 1px solid var(--line);
-      padding: 25px 18px;
-      display: flex;
-      flex-direction: column;
+      background:var(--surface);
+      border-right:1px solid var(--line);
+      padding:25px 18px;
+      display:flex;
+      flex-direction:column;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: Manrope, sans-serif;
-      font-weight: 800;
-      font-size: 21px;
-      margin: 5px 8px 38px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-family:Manrope,sans-serif;
+      font-weight:800;
+      font-size:21px;
+      margin:5px 8px 38px;
     }
 
-    .brand span {
-      color: var(--blue);
-    }
+    .brand span:last-child { color:var(--blue); }
 
     .brand-icon {
-      width: 35px;
-      height: 35px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      background: var(--blue);
-      color: white;
+      width:35px;height:35px;
+      display:grid;place-items:center;
+      border-radius:11px;
+      background:var(--blue);
+      color:white;
     }
 
     .nav-label {
-      margin: 0 10px 12px;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.3px;
+      margin:0 10px 12px;
+      color:var(--muted);
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:1.3px;
     }
 
-    .nav {
-      display: grid;
-      gap: 7px;
-    }
+    .nav { display:grid;gap:7px; }
 
     .nav a {
-      padding: 13px 12px;
-      border-radius: 10px;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      gap: 12px;
-      align-items: center;
+      padding:13px 12px;
+      border-radius:10px;
+      color:var(--muted);
+      font-size:13px;
+      font-weight:600;
+      display:flex;
+      gap:12px;
+      align-items:center;
     }
 
-    .nav a.active,
-    .nav a:hover {
-      color: var(--blue);
-      background: var(--surface2);
+    .nav a.active,.nav a:hover {
+      color:var(--blue);
+      background:var(--surface2);
     }
 
     .sidebar-bottom {
-      margin-top: auto;
-      padding-top: 25px;
+      margin-top:auto;
+      padding-top:25px;
     }
 
     .profile-mini {
-      border-top: 1px solid var(--line);
-      padding: 20px 5px 0;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
+      border-top:1px solid var(--line);
+      padding:20px 5px 0;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:0;
     }
 
     .avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, #246bdb, #70a8ff);
-      color: white;
-      font-weight: 800;
-      flex-shrink: 0;
+      width:40px;height:40px;
+      border-radius:50%;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,#246bdb,#70a8ff);
+      color:white;font-weight:800;flex-shrink:0;
     }
 
-    .profile-mini div:last-child {
-      min-width: 0;
+    .profile-mini div:last-child { min-width:0; }
+
+    .profile-mini strong,.profile-mini small {
+      display:block;overflow:hidden;
+      text-overflow:ellipsis;white-space:nowrap;
     }
 
-    .profile-mini strong,
-    .profile-mini small {
-      display: block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    .profile-mini strong { font-size:12px; }
+    .profile-mini small { color:var(--muted);font-size:10px;margin-top:4px; }
 
-    .profile-mini strong {
-      font-size: 12px;
-    }
-
-    .profile-mini small {
-      color: var(--muted);
-      font-size: 10px;
-      margin-top: 4px;
+    .logout-btn {
+      width:100%;margin-top:15px;
+      color:var(--danger);background:#dc626214;
+      border:0;border-radius:9px;
+      padding:11px 15px;text-align:left;
+      font-size:12px;font-weight:700;
     }
 
     .main {
-      min-width: 0;
-      padding: 28px clamp(18px, 4vw, 48px);
+      min-width:0;
+      padding:28px clamp(18px,4vw,48px);
     }
 
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      margin-bottom: 35px;
+      display:flex;align-items:center;
+      justify-content:space-between;gap:15px;
+      margin-bottom:30px;
     }
 
     .topbar h1 {
-      font-family: Manrope, sans-serif;
-      font-size: clamp(22px, 3vw, 30px);
-      margin: 0;
-      letter-spacing: -1px;
+      font-family:Manrope,sans-serif;
+      font-size:clamp(22px,3vw,30px);
+      margin:0;letter-spacing:-1px;
     }
 
-    .topbar p {
-      color: var(--muted);
-      margin: 7px 0 0;
-      font-size: 12px;
-    }
+    .topbar p { color:var(--muted);margin:7px 0 0;font-size:12px; }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
+    .top-actions { display:flex;gap:9px;align-items:center; }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      color: var(--text);
-      background: var(--surface);
-      cursor: pointer;
+      width:40px;height:40px;
+      border:1px solid var(--line);
+      border-radius:11px;
+      color:var(--text);
+      background:var(--surface);
+      display:grid;place-items:center;
     }
 
     .welcome {
-      padding: 27px;
-      border-radius: 19px;
-      background: linear-gradient(115deg, #102e62, #246bdb);
-      color: white;
-      margin-bottom: 25px;
-      position: relative;
-      overflow: hidden;
+      padding:27px;border-radius:19px;
+      background:linear-gradient(115deg,#102e62,#246bdb);
+      color:white;margin-bottom:25px;
     }
 
     .welcome h2 {
-      font-family: Manrope, sans-serif;
-      font-size: 24px;
-      margin: 0 0 9px;
+      font-family:Manrope,sans-serif;
+      font-size:24px;margin:0 0 9px;
     }
 
-    .welcome p {
-      color: #dbe8ff;
-      font-size: 13px;
-      margin: 0;
-      line-height: 1.7;
-    }
+    .welcome p { color:#dbe8ff;font-size:13px;margin:0;line-height:1.7; }
 
     .welcome-tag {
-      display: inline-block;
-      margin-top: 17px;
-      padding: 7px 11px;
-      border-radius: 20px;
-      background: #ffffff20;
-      font-size: 10px;
+      display:inline-block;margin-top:17px;
+      padding:7px 11px;border-radius:20px;
+      background:#ffffff20;font-size:10px;
     }
 
+    .section { margin-top:30px;scroll-margin-top:20px; }
+
     .section-title {
-      font-family: Manrope, sans-serif;
-      font-size: 17px;
-      margin: 28px 0 15px;
+      font-family:Manrope,sans-serif;
+      font-size:17px;margin:0 0 15px;
     }
 
     .stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 15px;
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:15px;
     }
 
-    .stat-card,
-    .content-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 20px;
-      box-shadow: var(--shadow);
+    .stat-card,.content-card {
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:15px;
+      padding:20px;
+      box-shadow:var(--shadow);
+      min-width:0;
     }
 
-    .stat-card span {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
+    .stat-card span { color:var(--muted);font-size:11px; }
     .stat-card strong {
-      display: block;
-      font-family: Manrope, sans-serif;
-      font-size: 25px;
-      margin-top: 12px;
+      display:block;font-family:Manrope,sans-serif;
+      font-size:25px;margin-top:12px;
     }
+
+    .content-card h3 { margin:0 0 12px;font-size:14px; }
+    .content-card p { color:var(--muted);font-size:12px;line-height:1.7; }
 
     .content-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 15px;
+      display:grid;
+      grid-template-columns:1.3fr 1fr;
+      gap:15px;
     }
 
-    .content-card h3 {
-      margin: 0 0 12px;
-      font-size: 14px;
-    }
-
-    .content-card p {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.7;
-    }
-
-    .profile-details {
-      display: grid;
-      gap: 13px;
-    }
+    .profile-details { display:grid;gap:13px; }
 
     .detail {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 12px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 10px;
+      display:flex;justify-content:space-between;
+      gap:12px;font-size:12px;
+      border-bottom:1px solid var(--line);
+      padding-bottom:10px;
     }
 
-    .detail span {
-      color: var(--muted);
+    .detail span { color:var(--muted); }
+    .detail strong { text-align:right;overflow-wrap:anywhere; }
+
+    .status { color:#15966f; }
+
+    .primary-btn,.secondary-btn {
+      border:0;border-radius:9px;
+      padding:11px 15px;
+      font-size:12px;font-weight:700;
     }
 
-    .status {
-      color: #15966f;
-      font-weight: 700;
+    .primary-btn { background:var(--blue);color:white; }
+    .secondary-btn { background:var(--surface2);color:var(--text); }
+
+    .primary-btn:disabled,.secondary-btn:disabled {
+      opacity:.6;cursor:not-allowed;
     }
 
-    .primary-btn,
-    .logout-btn {
-      border: 0;
-      border-radius: 9px;
-      padding: 11px 15px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
+    .item-list { display:grid;gap:12px; }
+
+    .data-item {
+      border:1px solid var(--line);
+      background:var(--surface);
+      border-radius:12px;
+      padding:15px;
     }
 
-    .primary-btn {
-      background: var(--blue);
-      color: white;
+    .data-item h4 { margin:0 0 7px;font-size:13px; }
+    .data-item p { margin:0;color:var(--muted);font-size:12px;line-height:1.6; }
+    .data-item small { color:var(--muted);font-size:10px;display:block;margin-top:9px; }
+
+    .empty {
+      border:1px dashed var(--line);
+      border-radius:12px;
+      padding:22px;text-align:center;
+      color:var(--muted);font-size:12px;
     }
 
-    .logout-btn {
-      width: 100%;
-      margin-top: 15px;
-      color: #dc6262;
-      background: #dc626214;
-      text-align: left;
-    }
-
-    .notice {
-      margin-top: 15px;
-      color: var(--muted);
-      font-size: 11px;
-    }
+    .notice { color:var(--muted);font-size:11px;line-height:1.6; }
 
     #loading {
-      padding: 70px 15px;
-      text-align: center;
-      color: var(--muted);
+      padding:70px 15px;text-align:center;color:var(--muted);
     }
 
-    #dashboardContent {
-      display: none;
+    #dashboardContent { display:none; }
+
+    #toast {
+      position:fixed;bottom:20px;right:20px;
+      z-index:20;max-width:min(380px,calc(100% - 40px));
+      padding:13px 17px;border-radius:10px;
+      background:#17243a;color:white;
+      font-size:12px;box-shadow:var(--shadow);
+      display:none;
     }
 
-    @media(max-width: 850px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
+    .modal {
+      position:fixed;inset:0;z-index:30;
+      background:#071326a8;
+      display:none;place-items:center;
+      padding:18px;
+    }
 
+    .modal.open { display:grid; }
+
+    .modal-card {
+      width:min(500px,100%);
+      max-height:90vh;overflow:auto;
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:18px;padding:23px;
+    }
+
+    .modal-card h2 { font-size:19px;margin:0 0 18px; }
+
+    .modal-field { display:block;margin:13px 0; }
+    .modal-field span {
+      display:block;font-size:11px;
+      font-weight:700;margin-bottom:7px;
+    }
+
+    .modal-field input,.modal-field textarea,.modal-field select {
+      width:100%;padding:12px;
+      border:1px solid var(--line);
+      border-radius:9px;background:var(--bg);
+      color:var(--text);outline:none;
+    }
+
+    .modal-field textarea { min-height:90px;resize:vertical; }
+
+    .modal-actions {
+      display:flex;justify-content:flex-end;
+      gap:9px;margin-top:18px;
+    }
+
+    @media(max-width:850px) {
+      .layout { grid-template-columns:1fr; }
       .sidebar {
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-        padding: 13px 16px;
+        border-right:0;border-bottom:1px solid var(--line);
+        padding:13px 16px;
       }
-
-      .brand {
-        margin: 0 0 12px;
-      }
-
-      .nav {
-        display: flex;
-        overflow-x: auto;
-      }
-
-      .nav a {
-        white-space: nowrap;
-        padding: 10px;
-      }
-
-      .nav-label,
-      .sidebar-bottom {
-        display: none;
-      }
-
-      .main {
-        padding-top: 22px;
-      }
+      .brand { margin:0 0 12px; }
+      .nav { display:flex;overflow-x:auto; }
+      .nav a { white-space:nowrap;padding:10px; }
+      .nav-label,.sidebar-bottom { display:none; }
+      .main { padding-top:22px; }
     }
 
-    @media(max-width: 600px) {
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      .content-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .welcome {
-        padding: 21px;
-      }
-
-      .topbar {
-        align-items: flex-start;
-      }
+    @media(max-width:600px) {
+      .stats,.content-grid { grid-template-columns:1fr; }
+      .welcome { padding:21px; }
+      .topbar { align-items:flex-start; }
     }
   </style>
 </head>
 
 <body>
   <div class="layout">
-
     <aside class="sidebar">
       <a href="index.html" class="brand">
         <span class="brand-icon">B</span>
@@ -458,8 +402,8 @@
           </div>
 
           <div class="top-actions">
-            <button class="icon-btn" id="themeButton" title="Mavzuni almashtirish">☼</button>
-            <a href="index.html" class="icon-btn" style="display:grid;place-items:center">⌂</a>
+            <button class="icon-btn" id="themeButton" type="button" title="Mavzuni almashtirish">☼</button>
+            <a href="index.html" class="icon-btn" aria-label="Bosh sahifa">⌂</a>
           </div>
         </header>
 
@@ -469,70 +413,148 @@
           <span class="welcome-tag">✦ BRIDGE UZ GLOBAL COMMUNITY</span>
         </section>
 
-        <h2 class="section-title">Faoliyatingiz</h2>
-
-        <section class="stats">
-          <article class="stat-card">
-            <span>Mening loyihalarim</span>
-            <strong>0</strong>
-          </article>
-          <article class="stat-card">
-            <span>Hamkorlarim</span>
-            <strong>0</strong>
-          </article>
-          <article class="stat-card">
-            <span>Yangi xabarlar</span>
-            <strong>0</strong>
-          </article>
+        <section class="section">
+          <h2 class="section-title">Faoliyatingiz</h2>
+          <div class="stats">
+            <article class="stat-card">
+              <span>Mening loyihalarim</span>
+              <strong id="projectCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Hamkorlarim</span>
+              <strong id="partnerCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Yangi bildirishnomalar</span>
+              <strong id="notificationCount">0</strong>
+            </article>
+          </div>
         </section>
 
-        <h2 class="section-title">Shaxsiy ma’lumotlar</h2>
+        <section class="section" id="profile">
+          <h2 class="section-title">Shaxsiy ma’lumotlar</h2>
+          <div class="content-grid">
+            <article class="content-card">
+              <h3>Mening profilim</h3>
+              <div class="profile-details">
+                <div class="detail"><span>Ism</span><strong id="profileName">—</strong></div>
+                <div class="detail"><span>Email</span><strong id="profileEmail">—</strong></div>
+                <div class="detail"><span>Davlat</span><strong id="profileCountry">—</strong></div>
+                <div class="detail"><span>Shahar</span><strong id="profileCity">—</strong></div>
+                <div class="detail"><span>Universitet</span><strong id="profileUniversity">—</strong></div>
+                <div class="detail"><span>Hisob holati</span><strong class="status">Faol</strong></div>
+                <div class="detail"><span>A’zo bo‘lgan sana</span><strong id="createdDate">—</strong></div>
+              </div>
+              <button class="primary-btn" id="profileButton" type="button" style="margin-top:18px">
+                Profilni tahrirlash
+              </button>
+            </article>
 
-        <section class="content-grid">
-          <article class="content-card" id="profile">
-            <h3>Mening profilim</h3>
-            <div class="profile-details">
-              <div class="detail">
-                <span>Ism</span>
-                <strong id="profileName">—</strong>
-              </div>
-              <div class="detail">
-                <span>Email</span>
-                <strong id="profileEmail">—</strong>
-              </div>
-              <div class="detail">
-                <span>Hisob holati</span>
-                <strong class="status">Faol</strong>
-              </div>
-              <div class="detail">
-                <span>A’zo bo‘lgan sana</span>
-                <strong id="createdDate">—</strong>
-              </div>
-            </div>
-          </article>
-
-          <article class="content-card">
-            <h3>Keyingi qadam</h3>
-            <p>
-              Profilingizni to‘ldiring va o‘zingizga mos xalqaro
-              hamkorlarni topishga tayyorlaning.
-            </p>
-            <button class="primary-btn" id="profileButton">
-              Profil ma’lumotlari
-            </button>
-            <p class="notice">
-              Loyihalar, xabarlar va hamkorlik funksiyalari keyingi
-              ishlab chiqish bosqichida ulanadi.
-            </p>
-          </article>
+            <article class="content-card">
+              <h3>Keyingi qadam</h3>
+              <p>
+                Profilingizni to‘ldiring, loyihalar yarating va xalqaro
+                hamkorlik imkoniyatlaridan foydalaning.
+              </p>
+              <button class="primary-btn" id="newProjectButton" type="button">
+                + Yangi loyiha yaratish
+              </button>
+              <p class="notice">
+                Profil va loyihalar Supabase bazasiga saqlanadi.
+              </p>
+            </article>
+          </div>
         </section>
 
-        <div id="projects"></div>
-        <div id="partners"></div>
-        <div id="messages"></div>
-        <div id="notifications"></div>
+        <section class="section" id="projects">
+          <h2 class="section-title">Mening loyihalarim</h2>
+          <div id="projectsList" class="item-list">
+            <div class="empty">Loyihalar yuklanmoqda...</div>
+          </div>
+        </section>
+
+        <section class="section" id="partners">
+          <h2 class="section-title">Hamkorlarim</h2>
+          <div id="partnersList" class="item-list">
+            <div class="empty">Hamkorlar yuklanmoqda...</div>
+          </div>
+        </section>
+
+        <section class="section" id="messages">
+          <h2 class="section-title">Xabarlar</h2>
+          <div class="content-card">
+            <p id="messagesInfo">
+              Xabarlar tizimi uchun ma’lumotlar bazasida messages jadvali hali yaratilmagan.
+            </p>
+          </div>
+        </section>
+
+        <section class="section" id="notifications">
+          <h2 class="section-title">Bildirishnomalar</h2>
+          <div id="notificationsList" class="item-list">
+            <div class="empty">Bildirishnomalar yuklanmoqda...</div>
+          </div>
+        </section>
       </div>
     </main>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="profileModal" aria-hidden="true">
+    <div class="modal-card">
+      <h2>Profilni tahrirlash</h2>
+      <form id="profileForm">
+        <label class="modal-field">
+          <span>Ism va familiya</span>
+          <input id="editName" required minlength="3" maxlength="100">
+        </label>
+        <label class="modal-field">
+          <span>Davlat</span>
+          <input id="editCountry" maxlength="100">
+        </label>
+        <label class="modal-field">
+          <span>Shahar</span>
+          <input id="editCity" maxlength="100">
+        </label>
+        <label class="modal-field">
+          <span>Universitet</span>
+          <input id="editUniversity" maxlength="150">
+        </label>
+        <label class="modal-field">
+          <span>O‘zingiz haqingizda</span>
+          <textarea id="editBio" maxlength="1000"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button class="secondary-btn" type="button" id="closeProfileModal">Bekor qilish</button>
+          <button class="primary-btn" type="submit" id="saveProfileButton">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <div class="modal-card">
+      <h2>Yangi loyiha</h2>
+      <form id="projectForm">
+        <label class="modal-field">
+          <span>Loyiha nomi</span>
+          <input id="projectTitle" required maxlength="150">
+        </label>
+        <label class="modal-field">
+          <span>Tavsif</span>
+          <textarea id="projectDescription" maxlength="3000"></textarea>
+        </label>
+        <label class="modal-field">
+          <span>Kategoriya</span>
+          <input id="projectCategory" maxlength="100" placeholder="Masalan: IT, Ta’lim">
+        </label>
+        <div class="modal-actions">
+          <button class="secondary-btn" type="button" id="closeProjectModal">Bekor qilish</button>
+          <button class="primary-btn" type="submit" id="saveProjectButton">Loyiha yaratish</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -542,132 +564,482 @@
     (() => {
       "use strict";
 
+      const $ = (selector) => document.querySelector(selector);
       const client = window.bridgeSupabase;
 
-      const loading = document.getElementById("loading");
-      const content = document.getElementById("dashboardContent");
+      const loading = $("#loading");
+      const content = $("#dashboardContent");
 
-      if (localStorage.getItem("bridge-theme") === "dark") {
-        document.body.classList.add("dark");
+      let currentUser = null;
+      let currentProfile = null;
+
+      function toast(message) {
+        const element = $("#toast");
+        element.textContent = message;
+        element.style.display = "block";
+
+        clearTimeout(toast.timer);
+        toast.timer = setTimeout(() => {
+          element.style.display = "none";
+        }, 3500);
       }
 
-      document.getElementById("themeButton").textContent =
-        document.body.classList.contains("dark") ? "☾" : "☼";
+      function setTheme(theme) {
+        document.body.classList.toggle("dark", theme === "dark");
+        $("#themeButton").textContent = theme === "dark" ? "☾" : "☼";
 
-      document.getElementById("themeButton").addEventListener("click", () => {
-        document.body.classList.toggle("dark");
+        try {
+          localStorage.setItem("bridge-theme", theme);
+        } catch (error) {
+          console.warn("Theme saqlanmadi:", error);
+        }
+      }
 
-        const theme = document.body.classList.contains("dark")
-          ? "dark"
-          : "light";
+      try {
+        setTheme(localStorage.getItem("bridge-theme") || "light");
+      } catch (error) {
+        setTheme("light");
+      }
 
-        localStorage.setItem("bridge-theme", theme);
-
-        document.getElementById("themeButton").textContent =
-          theme === "dark" ? "☾" : "☼";
+      $("#themeButton").addEventListener("click", () => {
+        const next = document.body.classList.contains("dark") ? "light" : "dark";
+        setTheme(next);
       });
 
-      function showError(text) {
-        loading.textContent = text;
+      function showError(message) {
+        loading.textContent = message;
+        loading.style.display = "block";
       }
 
+      function setText(selector, value) {
+        const element = $(selector);
+        if (element) element.textContent = value || "—";
+      }
+
+      function showModal(selector) {
+        const modal = $(selector);
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+      }
+
+      function hideModal(selector) {
+        const modal = $(selector);
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      }
+
+      $("#closeProfileModal").addEventListener("click", () => hideModal("#profileModal"));
+      $("#closeProjectModal").addEventListener("click", () => hideModal("#projectModal"));
+
+      // Modal tashqarisiga bosilganda yopish.
+      document.querySelectorAll(".modal").forEach(modal => {
+        modal.addEventListener("click", event => {
+          if (event.target === modal) {
+            modal.classList.remove("open");
+            modal.setAttribute("aria-hidden", "true");
+          }
+        });
+      });
+
+      function renderProfile(profile, user) {
+        const name =
+          profile?.full_name ||
+          user.user_metadata?.full_name ||
+          user.email?.split("@")[0] ||
+          "Foydalanuvchi";
+
+        currentProfile = profile || {};
+
+        setText("#welcomeName", name);
+        setText("#profileName", name);
+        setText("#profileEmail", user.email);
+        setText("#profileCountry", profile?.country);
+        setText("#profileCity", profile?.city);
+        setText("#profileUniversity", profile?.university);
+        setText("#miniName", name);
+
+        const initials = name
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map(part => part[0].toUpperCase())
+          .join("");
+
+        setText("#miniAvatar", initials || "B");
+
+        setText(
+          "#createdDate",
+          user.created_at
+            ? new Date(user.created_at).toLocaleDateString("uz-UZ")
+            : "—"
+        );
+
+        $("#editName").value = profile?.full_name || name;
+        $("#editCountry").value = profile?.country || "";
+        $("#editCity").value = profile?.city || "";
+        $("#editUniversity").value = profile?.university || "";
+        $("#editBio").value = profile?.bio || "";
+      }
+
+      async function loadProfile() {
+        const { data, error } = await client
+          .from("profiles")
+          .select("*")
+          .eq("id", currentUser.id)
+          .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+          const name = currentUser.user_metadata?.full_name || "";
+
+          const { data: inserted, error: insertError } = await client
+            .from("profiles")
+            .insert({
+              id: currentUser.id,
+              full_name: name
+            })
+            .select()
+            .single();
+
+          if (insertError) throw insertError;
+          renderProfile(inserted, currentUser);
+          return;
+        }
+
+        renderProfile(data, currentUser);
+      }
+
+      async function loadProjects() {
+        const list = $("#projectsList");
+
+        const { data, error } = await client
+          .from("projects")
+          .select("id,title,description,category,status,created_at")
+          .eq("owner_id", currentUser.id)
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          list.innerHTML = '<div class="empty">Loyihalarni yuklab bo‘lmadi. Jadval va RLS sozlamalarini tekshiring.</div>';
+          console.error("Projects:", error);
+          return;
+        }
+
+        const projects = data || [];
+        setText("#projectCount", projects.length);
+
+        if (!projects.length) {
+          list.innerHTML = '<div class="empty">Hozircha loyihalaringiz yo‘q. Birinchi loyihangizni yarating.</div>';
+          return;
+        }
+
+        list.replaceChildren();
+
+        projects.forEach(project => {
+          const card = document.createElement("article");
+          card.className = "data-item";
+
+          const title = document.createElement("h4");
+          title.textContent = project.title;
+
+          const description = document.createElement("p");
+          description.textContent = project.description || "Tavsif kiritilmagan.";
+
+          const meta = document.createElement("small");
+          meta.textContent =
+            `${project.category || "Umumiy"} · ${project.status} · ` +
+            new Date(project.created_at).toLocaleDateString("uz-UZ");
+
+          card.append(title, description, meta);
+          list.append(card);
+        });
+      }
+
+      async function loadPartners() {
+        const list = $("#partnersList");
+
+        const { data, error } = await client
+          .from("connection_requests")
+          .select("sender_id,receiver_id")
+          .eq("status", "accepted")
+          .or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`);
+
+        if (error) {
+          list.innerHTML = '<div class="empty">Hamkorlarni yuklab bo‘lmadi. Bazadagi RLS siyosatini tekshiring.</div>';
+          console.error("Partners:", error);
+          return;
+        }
+
+        const partnerIds = [...new Set((data || []).map(item =>
+          item.sender_id === currentUser.id ? item.receiver_id : item.sender_id
+        ))];
+
+        setText("#partnerCount", partnerIds.length);
+
+        if (!partnerIds.length) {
+          list.innerHTML = '<div class="empty">Hozircha tasdiqlangan hamkorlaringiz yo‘q.</div>';
+          return;
+        }
+
+        const { data: profiles, error: profileError } = await client
+          .from("profiles")
+          .select("id,full_name,country,university")
+          .in("id", partnerIds);
+
+        if (profileError) {
+          list.innerHTML = '<div class="empty">Hamkor profillarini yuklab bo‘lmadi.</div>';
+          return;
+        }
+
+        list.replaceChildren();
+
+        (profiles || []).forEach(profile => {
+          const card = document.createElement("article");
+          card.className = "data-item";
+
+          const title = document.createElement("h4");
+          title.textContent = profile.full_name || "BRIDGE UZ a’zosi";
+
+          const description = document.createElement("p");
+          description.textContent = [
+            profile.university,
+            profile.country
+          ].filter(Boolean).join(" · ") || "Qo‘shimcha ma’lumot yo‘q.";
+
+          card.append(title, description);
+          list.append(card);
+        });
+      }
+
+      async function loadNotifications() {
+        const list = $("#notificationsList");
+
+        const { data, error } = await client
+          .from("notifications")
+          .select("id,title,body,is_read,created_at")
+          .eq("user_id", currentUser.id)
+          .order("created_at", { ascending: false })
+          .limit(30);
+
+        if (error) {
+          list.innerHTML = '<div class="empty">Bildirishnomalarni yuklab bo‘lmadi. Jadval va RLS sozlamalarini tekshiring.</div>';
+          console.error("Notifications:", error);
+          return;
+        }
+
+        const notifications = data || [];
+        const unread = notifications.filter(item => !item.is_read).length;
+
+        setText("#notificationCount", unread);
+
+        if (!notifications.length) {
+          list.innerHTML = '<div class="empty">Hozircha bildirishnomalar yo‘q.</div>';
+          return;
+        }
+
+        list.replaceChildren();
+
+        notifications.forEach(item => {
+          const card = document.createElement("article");
+          card.className = "data-item";
+
+          const title = document.createElement("h4");
+          title.textContent = item.title + (item.is_read ? "" : " · Yangi");
+
+          const body = document.createElement("p");
+          body.textContent = item.body || "";
+
+          const date = document.createElement("small");
+          date.textContent = new Date(item.created_at).toLocaleString("uz-UZ");
+
+          card.append(title, body, date);
+
+          if (!item.is_read) {
+            const button = document.createElement("button");
+            button.className = "secondary-btn";
+            button.type = "button";
+            button.textContent = "O‘qildi deb belgilash";
+            button.style.marginTop = "12px";
+
+            button.addEventListener("click", async () => {
+              button.disabled = true;
+
+              const { error: updateError } = await client
+                .from("notifications")
+                .update({ is_read: true })
+                .eq("id", item.id)
+                .eq("user_id", currentUser.id);
+
+              if (updateError) {
+                button.disabled = false;
+                toast("Bildirishnomani yangilab bo‘lmadi.");
+                return;
+              }
+
+              toast("Bildirishnoma o‘qildi deb belgilandi.");
+              await loadNotifications();
+            });
+
+            card.append(button);
+          }
+
+          list.append(card);
+        });
+      }
+
+      async function refreshDashboard() {
+        await Promise.allSettled([
+          loadProjects(),
+          loadPartners(),
+          loadNotifications()
+        ]);
+      }
+
+      $("#profileButton").addEventListener("click", () => {
+        showModal("#profileModal");
+      });
+
+      $("#profileForm").addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const button = $("#saveProfileButton");
+        button.disabled = true;
+        button.textContent = "Saqlanmoqda...";
+
+        const updates = {
+          id: currentUser.id,
+          full_name: $("#editName").value.trim(),
+          country: $("#editCountry").value.trim(),
+          city: $("#editCity").value.trim(),
+          university: $("#editUniversity").value.trim(),
+          bio: $("#editBio").value.trim(),
+          updated_at: new Date().toISOString()
+        };
+
+        try {
+          if (updates.full_name.length < 3) {
+            throw new Error("Ism va familiya kamida 3 ta belgidan iborat bo‘lsin.");
+          }
+
+          const { data, error } = await client
+            .from("profiles")
+            .upsert(updates, { onConflict: "id" })
+            .select()
+            .single();
+
+          if (error) throw error;
+
+          renderProfile(data, currentUser);
+          hideModal("#profileModal");
+          toast("Profil muvaffaqiyatli saqlandi.");
+
+        } catch (error) {
+          toast(error.message || "Profilni saqlashda xatolik.");
+        } finally {
+          button.disabled = false;
+          button.textContent = "Saqlash";
+        }
+      });
+
+      $("#newProjectButton").addEventListener("click", () => {
+        $("#projectForm").reset();
+        showModal("#projectModal");
+      });
+
+      $("#projectForm").addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const button = $("#saveProjectButton");
+        button.disabled = true;
+        button.textContent = "Yaratilmoqda...";
+
+        try {
+          const project = {
+            owner_id: currentUser.id,
+            title: $("#projectTitle").value.trim(),
+            description: $("#projectDescription").value.trim(),
+            category: $("#projectCategory").value.trim() || null,
+            status: "open"
+          };
+
+          if (!project.title) {
+            throw new Error("Loyiha nomini kiriting.");
+          }
+
+          const { error } = await client
+            .from("projects")
+            .insert(project);
+
+          if (error) throw error;
+
+          hideModal("#projectModal");
+          toast("Yangi loyiha yaratildi.");
+          await loadProjects();
+
+        } catch (error) {
+          toast(error.message || "Loyiha yaratishda xatolik.");
+        } finally {
+          button.disabled = false;
+          button.textContent = "Loyiha yaratish";
+        }
+      });
+
+      $("#logoutButton").addEventListener("click", async () => {
+        const button = $("#logoutButton");
+        button.disabled = true;
+        button.textContent = "Chiqilmoqda...";
+
+        try {
+          const { error } = await client.auth.signOut();
+          if (error) throw error;
+
+          window.location.replace("auth.html");
+        } catch (error) {
+          toast(error.message || "Tizimdan chiqishda xatolik.");
+          button.disabled = false;
+          button.textContent = "↪ Tizimdan chiqish";
+        }
+      });
+
+      // Menyudagi faol bo‘limni ko‘rsatish.
+      document.querySelectorAll(".nav a").forEach(link => {
+        link.addEventListener("click", () => {
+          document.querySelectorAll(".nav a").forEach(item =>
+            item.classList.remove("active")
+          );
+          link.classList.add("active");
+        });
+      });
+
       async function initDashboard() {
-        if (!client) {
-          showError("Supabase sozlanmagan. Sozlamalarni tekshiring.");
+        if (!client || !client.auth) {
+          showError("Supabase sozlanmagan. js/supabase-config.js faylini tekshiring.");
           return;
         }
 
         try {
           const { data, error } = await client.auth.getSession();
-
           if (error) throw error;
 
-          const session = data.session;
-
-          if (!session) {
+          if (!data.session) {
             window.location.replace("auth.html");
             return;
           }
 
-          const user = session.user;
+          currentUser = data.session.user;
 
-          let profile = null;
-
-          // Profil jadvalidan ma'lumot olish.
-          const { data: profileData, error: profileError } = await client
-            .from("profiles")
-            .select("*")
-            .eq("id", user.id)
-            .maybeSingle();
-
-          if (profileError) {
-            console.warn("Profilni olishda xatolik:", profileError.message);
-          } else {
-            profile = profileData;
-          }
-
-          const name =
-            profile?.full_name ||
-            user.user_metadata?.full_name ||
-            user.email?.split("@")[0] ||
-            "Foydalanuvchi";
-
-          document.getElementById("welcomeName").textContent = name;
-          document.getElementById("profileName").textContent = name;
-          document.getElementById("profileEmail").textContent =
-            user.email || "—";
-
-          document.getElementById("miniName").textContent = name;
-
-          const initials = name
-            .split(" ")
-            .filter(Boolean)
-            .slice(0, 2)
-            .map(part => part[0].toUpperCase())
-            .join("");
-
-          document.getElementById("miniAvatar").textContent =
-            initials || "B";
-
-          const created = user.created_at
-            ? new Date(user.created_at).toLocaleDateString("uz-UZ")
-            : "—";
-
-          document.getElementById("createdDate").textContent = created;
+          await loadProfile();
 
           loading.style.display = "none";
           content.style.display = "block";
 
+          await refreshDashboard();
+
         } catch (error) {
-          console.error(error);
+          console.error("Dashboard:", error);
           showError(error.message || "Dashboard yuklanmadi.");
         }
       }
-
-      document.getElementById("logoutButton").addEventListener(
-        "click",
-        async () => {
-          const button = document.getElementById("logoutButton");
-          button.disabled = true;
-          button.textContent = "Chiqilmoqda...";
-
-          try {
-            const { error } = await client.auth.signOut();
-
-            if (error) throw error;
-
-            window.location.replace("auth.html");
-          } catch (error) {
-            alert(error.message || "Tizimdan chiqishda xatolik.");
-            button.disabled = false;
-            button.textContent = "↪ Tizimdan chiqish";
-          }
-        }
-      );
-
-      document.getElementById("profileButton").addEventListener("click", () => {
-        alert("Profilni tahrirlash funksiyasini keyingi bosqichda ulaymiz.");
-      });
 
       initDashboard();
     })();
